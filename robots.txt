@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://foreveryoung-lucky.github.io/sitemap.xml
