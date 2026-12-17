@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포에버영 foreveryoung — 소상공인·중소업체 맞춤 업무도구 제작</title>
-<meta name="description" content="견적기, 주문·배차 관리, 녹음·회의록 앱. 현장에서 바로 쓰는 업무도구를 2~7일 안에 만들어 드립니다. 가격과 납기를 미리 공개하고, 상담부터 납품까지 전부 메일로 진행합니다.">
-<meta name="keywords" content="견적기 제작, 견적 프로그램, 자동 견적서, 주문 배차 시스템, 녹음 회의록 앱, 업무 앱 외주, 소상공인 업무 자동화, 엑셀 대체">
+<title>포에버영 foreveryoung — 엑셀·VBA 자동화·PPT·업무 웹도구 제작</title>
+<meta name="description" content="엑셀·VBA 정산·원가 자동화, PPT·보고서 템플릿, 맞춤 업무 웹도구·앱. 매일 반복하는 업무를 2~7일 안에 만들어 드립니다. 가격과 납기를 미리 공개하고, 상담부터 납품까지 전부 메일로 진행합니다.">
+<meta name="keywords" content="엑셀 자동화 제작, VBA 매크로, 정산 자동화, 원가 계산 엑셀, PPT 템플릿 제작, 업무 웹도구 외주, 소상공인 업무 자동화, 엑셀 대체">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="포에버영 foreveryoung">
 <link rel="canonical" href="https://foreveryoung-lucky.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="포에버영 foreveryoung">
-<meta property="og:title" content="포에버영 foreveryoung — 소상공인·중소업체 맞춤 업무도구 제작">
-<meta property="og:description" content="견적기, 주문·배차 관리, 녹음·회의록 앱. 현장에서 바로 쓰는 업무도구를 2~7일 안에 만들어 드립니다. 가격과 납기를 미리 공개하고, 상담부터 납품까지 전부 메일로 진행합니다.">
+<meta property="og:title" content="포에버영 foreveryoung — 엑셀·VBA 자동화·PPT·업무 웹도구 제작">
+<meta property="og:description" content="엑셀·VBA 정산·원가 자동화, PPT·보고서 템플릿, 맞춤 업무 웹도구·앱. 매일 반복하는 업무를 2~7일 안에 만들어 드립니다. 가격과 납기를 미리 공개하고, 상담부터 납품까지 전부 메일로 진행합니다.">
 <meta property="og:url" content="https://foreveryoung-lucky.github.io/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="포에버영 foreveryoung — 소상공인·중소업체 맞춤 업무도구 제작">
-<meta name="twitter:description" content="견적기, 주문·배차 관리, 녹음·회의록 앱. 현장에서 바로 쓰는 업무도구를 2~7일 안에 만들어 드립니다.">
+<meta name="twitter:title" content="포에버영 foreveryoung — 엑셀·VBA 자동화·PPT·업무 웹도구 제작">
+<meta name="twitter:description" content="엑셀·VBA 정산·원가 자동화, PPT·보고서 템플릿, 맞춤 업무 웹도구·앱. 매일 반복하는 업무를 2~7일 안에 만들어 드립니다.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,11 +25,11 @@
   "name": "포에버영 foreveryoung",
   "alternateName": "foreveryoung",
   "url": "https://foreveryoung-lucky.github.io/",
-  "description": "소상공인·중소업체용 맞춤 업무도구(견적기, 주문·배차 시스템, 녹음·회의록 앱) 제작 대행",
+  "description": "소상공인·중소업체용 맞춤 업무 자동화(엑셀·VBA 정산·원가 자동화, PPT·보고서 템플릿, 업무 웹도구·앱) 제작 대행",
   "email": "foreveryoung.tools@gmail.com",
   "areaServed": { "@type": "Country", "name": "대한민국" },
-  "serviceType": ["자동 견적기 제작", "주문·배차 시스템 제작", "녹음·회의록 앱 제작"],
-  "priceRange": "290000-500000 KRW"
+  "serviceType": ["엑셀·VBA 업무 자동화 제작", "PPT·보고서 템플릿 제작", "맞춤 업무 웹도구·앱 제작"],
+  "priceRange": "90000-500000 KRW"
 }
 </script>
 <style>
@@ -391,29 +391,6 @@
   .mail-addr{display:block; margin-top:4px; font-size:.95rem; font-weight:800; color:#fff; word-break:break-all; line-height:1.4}
   .mail-go{display:inline-block; margin-top:6px; font-size:.78rem; font-weight:700; color:#ff9d70}
 
-  /* print sheet */
-  #print-sheet{display:none}
-  @page{size:A4; margin:14mm}
-  @media print{
-    body{background:#fff; font-size:11pt; margin:0}
-    body > *:not(#print-sheet){display:none !important}
-    #print-sheet{
-      display:block !important; margin:0; padding:0; width:100%;
-      color:#000; font-size:10.5pt; line-height:1.5;
-    }
-    #print-sheet .ps-head{display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2.5px solid #000; padding-bottom:10px}
-    #print-sheet h1{font-size:20pt; letter-spacing:.3em; margin:0}
-    #print-sheet .ps-co{font-size:9pt; text-align:right; line-height:1.6; color:#333}
-    #print-sheet table{width:100%; border-collapse:collapse; margin-top:14px; font-size:10pt}
-    #print-sheet thead th{border-top:1.5px solid #000; border-bottom:1px solid #000; padding:6px 4px; text-align:left; font-size:9.5pt}
-    #print-sheet tbody td{border-bottom:1px solid #ddd; padding:6px 4px}
-    #print-sheet .r{text-align:right}
-    #print-sheet .ps-sum{margin-top:12px; width:60%; margin-left:auto}
-    #print-sheet .ps-sum div{display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #eee}
-    #print-sheet .ps-sum .total{border-top:1.5px solid #000; border-bottom:2.5px solid #000; font-weight:800; font-size:12pt; margin-top:2px; padding-top:6px}
-    #print-sheet .ps-foot{margin-top:22px; font-size:8.5pt; color:#555; border-top:1px solid #ccc; padding-top:8px}
-  }
-
   /* tablet / desktop */
   @media (min-width:720px){
     section{padding:76px 0}
@@ -519,14 +496,14 @@
     <div class="wrap">
       <div>
         <span class="eyebrow">소상공인 · 중소업체 전용 맞춤 제작</span>
-        <h1>견적서 만드는 데 30분,<br>주문 받는 데 전화 다섯 통.<br><em>그 시간을 도구로 줄입니다.</em></h1>
+        <h1>정산 맞추는 데 반나절,<br>발표 자료 만드는 데 밤새.<br><em>그 시간을 도구로 줄입니다.</em></h1>
         <p class="hero-lead">
-          엑셀과 수첩으로 하던 견적·주문·기록 업무를 <strong>우리 회사에 맞는 웹페이지와 안드로이드 앱</strong>으로 바꿔 드립니다.
-          화려한 기능보다 <strong>매일 쓰는 한두 가지 일</strong>을 확실히 줄이는 쪽으로 만듭니다.
+          엑셀 복사와 손 계산으로 하던 <strong>정산·원가·보고서 업무</strong>를 <strong>엑셀·VBA 자동화, PPT·보고서 템플릿, 맞춤 업무 웹도구</strong>로 바꿔 드립니다.
+          화려한 기능보다 <strong>매일·매달 반복하는 한두 가지 일</strong>을 확실히 줄이는 쪽으로 만듭니다.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">메일로 상담 신청</a>
-          <a class="btn btn-ghost" href="#demo">견적기 직접 써보기</a>
+          <a class="btn btn-ghost" href="#demo">마진 계산기 써보기</a>
         </div>
         <ul class="hero-facts">
           <li>납품 후 1개월 무상 수정</li>
@@ -539,25 +516,26 @@
       </div>
 
       <div style="position:relative">
-        <span class="mock-tag">이런 견적서가 3초 만에</span>
+        <span class="mock-tag">이런 정산표가 자동으로</span>
         <div class="mock" aria-hidden="true">
           <div class="mock-head">
-            <div class="mock-co">한빛철물<span>가상 업체 · 데모</span></div>
-            <div class="mock-no"><b>견적서 No. Q-1217-03</b>2026. 12. 17.</div>
+            <div class="mock-co">한빛식당<span>가상 업체 · 데모</span></div>
+            <div class="mock-no"><b>2026년 12월 정산</b>3개 채널 합산</div>
           </div>
           <table>
             <thead>
-              <tr><th>품명</th><th>수량</th><th>금액</th></tr>
+              <tr><th>항목</th><th>금액</th></tr>
             </thead>
             <tbody>
-              <tr><td>시멘트 40kg</td><td class="tnum">300포</td><td class="tnum">2,040,000</td></tr>
-              <tr><td>레미탈 40kg</td><td class="tnum">80포</td><td class="tnum">520,000</td></tr>
-              <tr><td>운반비</td><td class="tnum">1식</td><td class="tnum">150,000</td></tr>
+              <tr><td>배달·매장 매출</td><td class="tnum">12,480,000</td></tr>
+              <tr><td>재료비 (수율 반영)</td><td class="tnum">4,120,000</td></tr>
+              <tr><td>배달앱 수수료</td><td class="tnum">1,830,000</td></tr>
+              <tr><td>포장·부자재</td><td class="tnum">640,000</td></tr>
             </tbody>
           </table>
           <div class="mock-total">
-            <span>합계 (VAT 포함)</span>
-            <b class="tnum">2,981,000원</b>
+            <span>남는 돈 (마진 47%)</span>
+            <b class="tnum">5,890,000원</b>
           </div>
         </div>
       </div>
@@ -574,9 +552,9 @@
       </div>
       <div class="pain-grid">
         <div class="pain">
-          <p class="q">견적은 매번 엑셀을 복사해서 고칩니다</p>
-          <p>단가표가 바뀌면 예전 견적서를 찾아 고치고, 계산이 맞는지 다시 확인합니다.</p>
-          <p class="fix"><b>→ 자동 견적기</b>로 조건만 입력하면 금액과 PDF가 바로 나옵니다.</p>
+          <p class="q">정산은 매달 엑셀을 복사해서 다시 맞춥니다</p>
+          <p>시트마다 숫자를 손으로 옮기고, 합이 안 맞으면 어디서 틀렸는지 다시 찾습니다.</p>
+          <p class="fix"><b>→ 엑셀·VBA 자동화</b>로 원본만 넣으면 정산표와 마진이 바로 나옵니다.</p>
         </div>
         <div class="pain">
           <p class="q">주문이 전화·카톡·메모로 흩어져 있습니다</p>
@@ -602,10 +580,10 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">만드는 것</span>
-        <h2>실제로 만들어 본 세 가지</h2>
+        <h2>실제로 만들어 본 네 가지</h2>
         <p>
-          한 번도 안 만들어 본 것을 팔지 않습니다. 아래 세 가지는 이미 완성해서 돌아가는 구조가 있는 것들이고,
-          같은 뼈대에 업체 이름·단가·화면만 바꿔 넣는 방식이라 납기가 짧습니다.
+          한 번도 안 만들어 본 것을 팔지 않습니다. 아래 네 가지는 이미 완성해서 돌아가는 구조가 있는 것들이고,
+          같은 뼈대에 업체 이름·자료·화면만 바꿔 넣는 방식이라 납기가 짧습니다.
         </p>
       </div>
 
@@ -615,46 +593,44 @@
           <div class="sample-body">
             <div class="sample-meta">
               <span class="tag hot">가장 많이 찾는 것</span>
-              <span class="tag">웹페이지</span>
-              <span class="tag">PC · 모바일</span>
+              <span class="tag">엑셀 · VBA</span>
+              <span class="tag">기존 파일 활용</span>
             </div>
-            <h3>1. 맞춤 자동 견적기 + PDF 견적서</h3>
+            <h3>1. 엑셀·VBA 정산·원가 자동화</h3>
             <p class="desc">
-              현장 조건이나 수량을 입력하면 소요량·재료비가 자동으로 계산되고,
-              회사 로고가 들어간 A4 견적서가 바로 출력되는 웹페이지입니다.
-              자재·장비·시공 견적을 매번 엑셀로 다시 만드는 업체에 맞습니다.
+              매달 손으로 맞추던 정산표와 원가·마진 계산을, 원본 자료만 넣으면 다시 계산되는 엑셀 파일로 만들어 드립니다.
+              매출·재료비·수수료가 시트마다 흩어져 있거나, 단가가 바뀔 때마다 수식을 다시 고치는 업무에 맞습니다.
             </p>
             <p class="auto-title">이런 일이 자동이 됩니다</p>
             <ul class="auto-list">
-              <li>현장 면적·수량·옵션을 넣으면 소요 수량과 금액이 자동 산출</li>
-              <li>거래처별·품목별 단가표를 그대로 불러와 적용</li>
-              <li>할인, 부가세, 합계를 한 번에 계산 (계산 실수 차단)</li>
-              <li>회사 로고·도장이 들어간 A4 견적서를 PDF로 즉시 저장·발송</li>
+              <li>매출·원가·수수료 자료를 넣으면 정산표가 자동으로 다시 계산</li>
+              <li>메뉴·품목별 원가와 마진율을 한 화면에서 비교</li>
+              <li>단가표를 고치면 연결된 시트가 한 번에 갱신</li>
+              <li>버튼 한 번으로 월별 정산 리포트 출력 (VBA 매크로)</li>
             </ul>
             <div class="flow" aria-label="작동 구조">
-              <span class="flow-step">① 조건 입력</span><span class="flow-arrow">→</span>
-              <span class="flow-step">② 단가표 조회</span><span class="flow-arrow">→</span>
+              <span class="flow-step">① 원본 자료 넣기</span><span class="flow-arrow">→</span>
+              <span class="flow-step">② 매크로 실행</span><span class="flow-arrow">→</span>
               <span class="flow-step">③ 자동 계산</span><span class="flow-arrow">→</span>
-              <span class="flow-step">④ PDF 출력·발송</span>
+              <span class="flow-step">④ 리포트 출력</span>
             </div>
             <div class="demo-tools" style="margin-top:18px">
-              <a class="btn btn-line btn-sm" href="#demo">아래에서 직접 계산해 보기 ↓</a>
+              <a class="btn btn-line btn-sm" href="#demo">아래에서 마진 계산해 보기 ↓</a>
             </div>
           </div>
           <div class="sample-side">
             <div class="price-block">
               <div class="label">가격</div>
-              <div class="amount tnum">290,000원 <small>VAT 별도</small></div>
-              <div class="due">납기 <b>2~3일</b> (영업일 기준)</div>
+              <div class="amount tnum">180,000원 <small>VAT 별도</small></div>
+              <div class="due">납기 <b>3~5일</b> (영업일 기준)</div>
             </div>
             <ul class="incl">
-              <li>단가표 1개 연결 (엑셀·구글시트)</li>
-              <li>입력 항목 20개까지 · 항목 추가/수정</li>
-              <li>회사 로고·색상 반영, 모바일 화면 포함</li>
-              <li>A4 견적서 양식 1종</li>
+              <li>시트 3~5장 (입력 · 정산 · 요약)</li>
+              <li>수식·매크로 작성, 기존 시트 이관</li>
+              <li>사용 설명서 1장 (화면 캡처 포함)</li>
               <li>납품 후 1개월 유지보수·수정 무료</li>
             </ul>
-            <p class="sample-note">이미 만든 산출 엔진을 재사용하므로 2~3일에 끝납니다. 계산식이 완전히 새로운 업종이면 하루 더 걸릴 수 있습니다.</p>
+            <p class="sample-note">이미 쓰시는 엑셀 파일을 그대로 살리는 쪽을 먼저 봅니다. 손봐야 할 시트가 많으면 하루 더 걸릴 수 있습니다.</p>
           </div>
         </div>
       </article>
@@ -664,11 +640,55 @@
         <div class="sample-top">
           <div class="sample-body">
             <div class="sample-meta">
+              <span class="tag">PPT · 보고서</span>
+              <span class="tag">템플릿 + 대본</span>
+            </div>
+            <h3>2. 발표·보고서 PPT 템플릿 제작</h3>
+            <p class="desc">
+              정부지원사업 발표, 주간·월간 보고, 제안 자료를 회사 양식에 맞춰 몇 번이든 다시 쓸 수 있는 템플릿으로 만들어 드립니다.
+              매번 빈 슬라이드에서 시작하거나, 순서와 배점을 몰라 자료를 다시 짜는 일에 맞습니다.
+            </p>
+            <p class="auto-title">이렇게 만들어 드립니다</p>
+            <ul class="auto-list">
+              <li>발표 순서·배점표에 맞춘 장 구성 (제목 · 본문 · 표 · 그래프)</li>
+              <li>글만 바꿔 쓰는 슬라이드 세트 + 발표 대본</li>
+              <li>회사 로고·색·서체 반영, 도형·표 전부 수정 가능</li>
+              <li>예상 질문과 답변 정리 (옵션)</li>
+            </ul>
+            <div class="flow" aria-label="작동 구조">
+              <span class="flow-step">① 자료·양식 확인</span><span class="flow-arrow">→</span>
+              <span class="flow-step">② 장 구성</span><span class="flow-arrow">→</span>
+              <span class="flow-step">③ 디자인·대본</span><span class="flow-arrow">→</span>
+              <span class="flow-step">④ pptx 전달</span>
+            </div>
+          </div>
+          <div class="sample-side">
+            <div class="price-block">
+              <div class="label">가격</div>
+              <div class="amount tnum">90,000원 <small>VAT 별도</small></div>
+              <div class="due">납기 <b>2~3일</b> (영업일 기준)</div>
+            </div>
+            <ul class="incl">
+              <li>슬라이드 15~20장 기준 (초과 시 장당 5천 원)</li>
+              <li>발표 대본 또는 보고 요약 1부</li>
+              <li>pptx 원본 + PDF 미리보기</li>
+              <li>납품 후 1개월 유지보수·수정 무료</li>
+            </ul>
+            <p class="sample-note">이미 만들어 둔 발표 템플릿(32장)을 뼈대로 쓰면 2일 안에 끝납니다. 처음부터 새로 구성하면 하루 더 걸립니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- sample 2 -->
+      <article class="sample" id="s3">
+        <div class="sample-top">
+          <div class="sample-body">
+            <div class="sample-meta">
               <span class="tag">안드로이드 앱</span>
               <span class="tag">관리자 웹</span>
               <span class="tag">서버 포함</span>
             </div>
-            <h3>2. 거래처 전용 주문 · 배차 관리 시스템</h3>
+            <h3>3. 거래처 전용 주문 · 배차 관리 시스템</h3>
             <p class="desc">
               거래처는 앱에서 주문하고, 사장님은 관리자 화면에서 확인·배차·완료 처리하는 구조입니다.
               거래처마다 다른 단가가 자동 적용되고, 발주서는 메일로 자동 발송됩니다.
@@ -707,14 +727,14 @@
       </article>
 
       <!-- sample 3 -->
-      <article class="sample" id="s3">
+      <article class="sample" id="s4">
         <div class="sample-top">
           <div class="sample-body">
             <div class="sample-meta">
               <span class="tag">안드로이드 앱</span>
               <span class="tag">음성 · AI</span>
             </div>
-            <h3>3. 업무용 녹음 · 회의록 앱</h3>
+            <h3>4. 업무용 녹음 · 회의록 앱</h3>
             <p class="desc">
               녹음 버튼 하나로 시작해서, 대화록과 요약 회의록(결정사항·할 일)까지 정리되는 앱입니다.
               현장 설명이나 상담 내용을 매번 받아 적는 대표·영업 담당자에게 맞습니다.
@@ -758,17 +778,17 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="kicker">직접 써보기</span>
-        <h2>샘플 1번, 지금 계산해 보세요</h2>
+        <h2>메뉴 하나로 마진, 지금 계산해 보세요</h2>
         <p>
-          아래 계산기는 포트폴리오용으로 만든 <b>실제 작동하는</b> 견적기입니다.
-          품목과 수량을 바꾸면 금액이 바로 계산되고, <b>PDF 저장</b>을 누르면 A4 견적서가 그대로 인쇄 화면으로 나옵니다.
+          아래 계산기는 포트폴리오용으로 만든 <b>실제 작동하는</b> 정산 계산기입니다.
+          판매가와 재료비를 바꾸면 배달앱 수수료와 포장비를 뺀 <b>건당 남는 돈과 마진율</b>이 바로 계산됩니다.
         </p>
       </div>
 
       <div class="demo-shell">
         <div class="demo-bar">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <strong>견적기 데모 — 한빛철물(가상)</strong>
+          <strong>마진 계산 데모 — 한빛식당(가상)</strong>
           <span class="flag">실제 작동</span>
         </div>
 
@@ -776,62 +796,64 @@
           <div class="demo-form">
             <div class="field-row">
               <div class="field">
-                <label for="q-client">받는 곳 (고객사)</label>
-                <input id="q-client" type="text" value="대성건설(가상)" autocomplete="off">
+                <label for="q-price">판매가 (원)</label>
+                <input id="q-price" class="tnum" type="number" value="18000" min="0" step="100" inputmode="numeric">
               </div>
               <div class="field">
-                <label for="q-discount">할인율 (%)</label>
-                <input id="q-discount" class="tnum" type="number" value="0" min="0" max="50" step="1" inputmode="numeric">
+                <label for="q-cost">재료비 (원)</label>
+                <input id="q-cost" class="tnum" type="number" value="6200" min="0" step="100" inputmode="numeric">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="q-fee">배달앱 수수료 (%)</label>
+                <input id="q-fee" class="tnum" type="number" value="15" min="0" max="60" step="1" inputmode="numeric">
               </div>
               <div class="field">
-                <label for="q-vat">부가세</label>
-                <select id="q-vat">
-                  <option value="1" selected>별도 (10% 추가)</option>
-                  <option value="0">없음 (면세)</option>
-                </select>
+                <label for="q-pack">포장·부자재비 (원)</label>
+                <input id="q-pack" class="tnum" type="number" value="800" min="0" step="100" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="q-perday">하루 판매 수량</label>
+                <input id="q-perday" class="tnum" type="number" value="30" min="0" step="1" inputmode="numeric">
               </div>
             </div>
 
             <div class="items-wrap">
-              <table class="items" id="q-items">
+              <table class="items" id="q-channels">
                 <thead>
                   <tr>
-                    <th style="width:44%">품명</th>
-                    <th style="width:15%">수량</th>
-                    <th style="width:22%">단가</th>
-                    <th class="r" style="width:19%">금액</th>
-                    <th style="width:26px"><span class="visually-hidden">삭제</span></th>
+                    <th style="width:40%">채널</th>
+                    <th style="width:18%">수수료율</th>
+                    <th class="r" style="width:22%">건당 남는 돈</th>
+                    <th class="r" style="width:20%">마진율</th>
                   </tr>
                 </thead>
                 <tbody><!-- rows injected --></tbody>
               </table>
             </div>
 
-            <div class="demo-tools">
-              <button type="button" class="btn btn-line btn-sm" id="q-add">+ 품목 추가</button>
-              <button type="button" class="btn btn-primary btn-sm" id="q-print">PDF 견적서 저장</button>
-              <button type="button" class="btn btn-line btn-sm" id="q-reset">초기화</button>
-            </div>
             <p class="demo-hint">
               ※ 입력한 내용은 어디로도 전송되지 않고 이 브라우저 안에서만 계산됩니다.
-              실제 제작 시에는 업체 단가표·품목 목록이 미리 들어가 있어 품명만 고르면 됩니다.
+              실제 정산 파일에는 메뉴 14개 · 식자재 50종 · 채널 5개까지 한 번에 계산됩니다.
             </p>
           </div>
 
           <div class="sum-panel">
-            <div class="sum-line"><span>소계</span><span class="tnum" id="q-sub">0원</span></div>
-            <div class="sum-line"><span>할인</span><span class="tnum" id="q-disc">0원</span></div>
-            <div class="sum-line"><span>공급가액</span><span class="tnum" id="q-net">0원</span></div>
-            <div class="sum-line"><span>부가세</span><span class="tnum" id="q-vatv">0원</span></div>
-            <div class="sum-line grand"><span>합계</span><span class="tnum" id="q-total">0원</span></div>
+            <div class="sum-line"><span>판매가</span><span class="tnum" id="q-price-out">0원</span></div>
+            <div class="sum-line"><span>배달앱 수수료</span><span class="tnum" id="q-fee-out">0원</span></div>
+            <div class="sum-line"><span>재료비 + 포장비</span><span class="tnum" id="q-cost-out">0원</span></div>
+            <div class="sum-line grand"><span>건당 남는 돈</span><span class="tnum" id="q-margin">0원</span></div>
+            <div class="sum-line"><span>마진율</span><span class="tnum" id="q-rate">0%</span></div>
+            <div class="sum-line"><span>하루 <b id="q-days">30</b>건 하루 합계</span><span class="tnum" id="q-day">0원</span></div>
             <p class="demo-hint" style="margin-top:14px">
-              실제 견적서에는 견적번호, 유효기간(보통 14일), 담당자 메일, 입금 계좌, 비고가 함께 들어갑니다.
+              실제 정산 파일에는 배민·쿠팡이츠·요기요 요율이 채널별로 들어가 있어, 같은 메뉴라도 채널마다 남는 돈이 얼마인지 한눈에 보입니다.
             </p>
             <ul class="mini-feat">
-              <li>수량 × 단가 · 할인 · 부가세 자동 계산</li>
-              <li>회사 로고·도장이 들어간 A4 양식</li>
-              <li>견적번호 자동 생성 · PDF 저장</li>
-              <li>품목·단가표는 엑셀에서 그대로 불러옴</li>
+              <li>재료비는 수율(손질 후 무게)까지 반영</li>
+              <li>채널별 수수료 · 포장비 자동 계산</li>
+              <li>월 단위 정산표와 그래프 자동 갱신</li>
+              <li>단가표만 고치면 전체가 다시 계산</li>
             </ul>
           </div>
         </div>
@@ -864,9 +886,15 @@
           </thead>
           <tbody>
             <tr>
-              <td>자동 견적기<br>+ PDF 견적서</td>
-              <td>웹페이지 1개(PC·모바일), 단가표 1개 연결, 입력 항목 20개, A4 견적서 1종, 로고 반영</td>
-              <td class="money">290,000원<small>VAT 별도</small></td>
+              <td>엑셀·VBA<br>정산·원가 자동화</td>
+              <td>시트 3~5장, 수식·매크로 작성, 기존 시트 이관, 사용 설명서</td>
+              <td class="money">180,000원<small>VAT 별도</small></td>
+              <td style="white-space:nowrap">3~5일</td>
+            </tr>
+            <tr>
+              <td>PPT·보고서<br>템플릿 제작</td>
+              <td>슬라이드 15~20장, 발표 대본 또는 보고 요약, pptx + PDF</td>
+              <td class="money">90,000원<small>VAT 별도</small></td>
               <td style="white-space:nowrap">2~3일</td>
             </tr>
             <tr>
@@ -1068,7 +1096,7 @@
         <details>
           <summary>우리 업종에도 맞출 수 있나요?</summary>
           <div class="a">
-            <b>반복되는 계산이나 접수</b>가 있는 업무면 대부분 됩니다 — 견적, 주문, 예약, 배차, 재고, 일지, 거래명세서.
+            <b>반복되는 계산이나 접수</b>가 있는 업무면 대부분 됩니다 — 정산, 원가, 주문, 예약, 배차, 재고, 일지, 거래명세서, 보고서.
             반대로 아래는 이 가격에 못 합니다. 미리 말씀드립니다.
             <br>· 카드결제(PG) 연동 쇼핑몰, 회원 수천 명 규모의 서비스
             <br>· iOS(아이폰) 앱 — 안드로이드만 합니다
@@ -1131,7 +1159,7 @@
           <div class="form-grid">
             <div class="field">
               <label for="f-co">업체명</label>
-              <input id="f-co" name="co" type="text" placeholder="예) 한빛철물" autocomplete="organization">
+              <input id="f-co" name="co" type="text" placeholder="예) 한빛식당" autocomplete="organization">
             </div>
             <div class="field">
               <label for="f-name">담당자 성함</label>
@@ -1143,13 +1171,14 @@
             </div>
             <div class="field">
               <label for="f-kind">업종</label>
-              <input id="f-kind" name="kind" type="text" placeholder="예) 건축자재 · 식자재 · 철물">
+              <input id="f-kind" name="kind" type="text" placeholder="예) 외식업 · 도소매 · 서비스업">
             </div>
           </div>
           <div class="field" style="margin-bottom:12px">
             <label for="f-need">필요한 것</label>
             <select id="f-need" name="need">
-              <option>자동 견적기 + PDF 견적서</option>
+              <option>엑셀·VBA 정산·원가 자동화</option>
+              <option>PPT·보고서 템플릿 제작</option>
               <option>주문 · 배차 관리 시스템</option>
               <option>녹음 · 회의록 앱</option>
               <option>잘 모르겠음 (상담 먼저)</option>
@@ -1157,7 +1186,7 @@
           </div>
           <div class="field" style="margin-bottom:12px">
             <label for="f-msg">지금 어떻게 하고 계신가요?</label>
-            <textarea id="f-msg" name="msg" placeholder="예) 견적은 엑셀로 하는데 단가 바뀔 때마다 다시 만들어요. 주문은 전화로 받고 수첩에 적습니다."></textarea>
+            <textarea id="f-msg" name="msg" placeholder="예) 매달 정산표를 손으로 맞춰요. 발표 자료는 매번 새로 만듭니다."></textarea>
           </div>
           <button class="btn btn-primary" type="submit" style="width:100%">메일에 담아 보내기</button>
           <p class="form-msg" id="form-msg" role="status">
@@ -1173,63 +1202,6 @@
   </section>
 </main>
 
-<!-- A4 견적서 (인쇄 전용) -->
-<div id="print-sheet" aria-hidden="true">
-  <div class="ps-head">
-    <div>
-      <h1>견 적 서</h1>
-      <div style="font-size:9pt; margin-top:8px; color:#333">QUOTATION</div>
-    </div>
-    <div class="ps-co">
-      <b style="font-size:11pt; color:#000">한빛철물 (가상)</b><br>
-      대표 홍길동 · 000-00-00000<br>
-      서울시 ○○구 △△로 12<br>
-      E-mail. demo@example.com<br>
-      담당: 홍길동
-    </div>
-  </div>
-  <table style="margin-top:12px">
-    <tbody>
-      <tr>
-        <td style="width:22%; background:#f4f4f4">견적번호</td>
-        <td style="width:28%"><span id="ps-no">Q-0000-0000-00</span></td>
-        <td style="width:22%; background:#f4f4f4">견적일</td>
-        <td style="width:28%"><span id="ps-date"></span></td>
-      </tr>
-      <tr>
-        <td style="background:#f4f4f4">받는 곳</td>
-        <td><span id="ps-client"></span></td>
-        <td style="background:#f4f4f4">유효기간</td>
-        <td>견적일로부터 14일</td>
-      </tr>
-    </tbody>
-  </table>
-  <p style="margin-top:14px; font-size:10pt">아래와 같이 견적합니다.</p>
-  <table>
-    <thead>
-      <tr>
-        <th style="width:6%">No</th>
-        <th style="width:44%">품명</th>
-        <th class="r" style="width:14%">수량</th>
-        <th class="r" style="width:16%">단가</th>
-        <th class="r" style="width:20%">금액</th>
-      </tr>
-    </thead>
-    <tbody id="ps-rows"></tbody>
-  </table>
-  <div class="ps-sum">
-    <div><span>소계</span><span class="r tnum" id="ps-sub">0</span></div>
-    <div><span>할인</span><span class="r tnum" id="ps-disc">0</span></div>
-    <div><span>공급가액</span><span class="r tnum" id="ps-net">0</span></div>
-    <div><span>부가세</span><span class="r tnum" id="ps-vat">0</span></div>
-    <div class="total"><span>합계</span><span class="r tnum" id="ps-total">0</span></div>
-  </div>
-  <div class="ps-foot">
-    ※ 본 견적서는 데모용 샘플입니다. 모든 업체명·금액은 가상 데이터입니다.<br>
-    입금 계좌: ○○은행 000-000-000000 (예금주: 한빛철물) · 결제 조건: 계약금 50% / 납품 후 50%
-  </div>
-</div>
-
 <footer>
   <div class="wrap">
     <div class="foot-top">
@@ -1242,7 +1214,7 @@
       </div>
     </div>
     <p>
-      포에버영(foreveryoung) · 소상공인·중소업체 맞춤 업무도구 제작 · 견적기 · 주문·배차 관리 · 녹음·회의록 앱<br>
+      포에버영(foreveryoung) · 소상공인·중소업체 맞춤 업무 자동화 · 엑셀·VBA · PPT·보고서 템플릿 · 업무 웹도구·앱<br>
       문의 <a href="mailto:foreveryoung.tools@gmail.com">foreveryoung.tools@gmail.com</a> (메일 전용 · 전화 응대 없음)<br>
       상호·대표·사업자등록번호는 실제 판매 시작 전에 확정해 기재합니다.
     </p>
@@ -1250,8 +1222,8 @@
       <b>납품물 사용권</b> · 1개 사업장(도메인 1개) 전용 · 제3자 양도·재판매·재배포 금지
     </p>
     <p class="disclaimer">
-      페이지에 등장하는 업체명(한빛철물, 대성건설 등), 인물, 전화번호, 계좌, 금액은 데모용 가상 예시이며
-      실제 업체·개인과 관계가 없습니다. 견적 금액은 예시이며 실제 견적은 상담 후 확정됩니다.
+      페이지에 등장하는 업체명(한빛식당 등), 인물, 전화번호, 계좌, 금액은 데모용 가상 예시이며
+      실제 업체·개인과 관계가 없습니다. 표시 금액은 예시이며 실제 견적은 상담 후 확정됩니다.
     </p>
     <p class="disclaimer">© <span id="year">2026</span> 포에버영 foreveryoung</p>
   </div>
@@ -1261,184 +1233,68 @@
 (function () {
   "use strict";
 
-  /* ---------- 견적기 데모 ---------- */
-  var form = document.getElementById("q-items");
-  var tbody = form.querySelector("tbody");
-  var subEl = document.getElementById("q-sub");
-  var discEl = document.getElementById("q-disc");
-  var netEl = document.getElementById("q-net");
-  var vatEl = document.getElementById("q-vatv");
-  var totalEl = document.getElementById("q-total");
-  var clientEl = document.getElementById("q-client");
-  var discountEl = document.getElementById("q-discount");
-  var vatModeEl = document.getElementById("q-vat");
-
-  var DEFAULTS = [
-    { name: "시멘트 40kg", qty: 300, price: 6800 },
-    { name: "레미탈 40kg", qty: 80, price: 6500 },
-    { name: "운반비", qty: 1, price: 150000 }
-  ];
-
+  /* ---------- 마진 계산 데모 ---------- */
   var won = new Intl.NumberFormat("ko-KR");
   function fmt(n) { return won.format(Math.round(n)) + "원"; }
   function num(v) { var n = parseFloat(String(v).replace(/[^0-9.\-]/g, "")); return isFinite(n) ? n : 0; }
+  function pct(n) { return (Math.round(n * 10) / 10) + "%"; }
 
-  function addRow(data) {
-    var d = data || { name: "", qty: 1, price: 0 };
-    var tr = document.createElement("tr");
+  var priceEl = document.getElementById("q-price");
+  var costEl = document.getElementById("q-cost");
+  var feeEl = document.getElementById("q-fee");
+  var packEl = document.getElementById("q-pack");
+  var perDayEl = document.getElementById("q-perday");
+  var chBody = document.querySelector("#q-channels tbody");
 
-    var tdName = document.createElement("td");
-    var inName = document.createElement("input");
-    inName.type = "text";
-    inName.value = d.name;
-    inName.setAttribute("aria-label", "품명");
-    inName.placeholder = "품명";
-    tdName.appendChild(inName);
-
-    var tdQty = document.createElement("td");
-    var inQty = document.createElement("input");
-    inQty.type = "text";
-    inQty.inputMode = "numeric";
-    inQty.className = "num";
-    inQty.value = d.qty;
-    inQty.setAttribute("aria-label", "수량");
-    tdQty.appendChild(inQty);
-
-    var tdPrice = document.createElement("td");
-    var inPrice = document.createElement("input");
-    inPrice.type = "text";
-    inPrice.inputMode = "numeric";
-    inPrice.className = "num";
-    inPrice.value = d.price;
-    inPrice.setAttribute("aria-label", "단가");
-    tdPrice.appendChild(inPrice);
-
-    var tdAmt = document.createElement("td");
-    tdAmt.className = "r amt";
-    tdAmt.textContent = "0원";
-
-    var tdDel = document.createElement("td");
-    var del = document.createElement("button");
-    del.type = "button";
-    del.className = "row-del";
-    del.textContent = "×";
-    del.setAttribute("aria-label", "이 항목 삭제");
-    del.addEventListener("click", function () {
-      tr.parentNode.removeChild(tr);
-      recalc();
-    });
-    tdDel.appendChild(del);
-
-    tr.appendChild(tdName);
-    tr.appendChild(tdQty);
-    tr.appendChild(tdPrice);
-    tr.appendChild(tdAmt);
-    tr.appendChild(tdDel);
-    tbody.appendChild(tr);
-
-    [inName, inQty, inPrice].forEach(function (i) {
-      i.addEventListener("input", recalc);
-    });
-    return tr;
-  }
-
-  function readRows() {
-    return Array.prototype.slice.call(tbody.querySelectorAll("tr")).map(function (tr) {
-      var ins = tr.querySelectorAll("input");
-      return {
-        name: ins[0].value.trim() || "품명 미입력",
-        qty: num(ins[1].value),
-        price: num(ins[2].value),
-        cell: tr.querySelector(".amt")
-      };
-    });
+  function marginOf(price, feeRate, cost, pack) {
+    var fee = price * feeRate / 100;
+    var m = price - fee - cost - pack;
+    return { fee: fee, margin: m, rate: price > 0 ? m / price * 100 : 0 };
   }
 
   function recalc() {
-    var rows = readRows();
-    var sub = 0;
-    rows.forEach(function (r) {
-      var amt = r.qty * r.price;
-      sub += amt;
-      r.cell.textContent = fmt(amt);
-    });
+    var price = Math.max(num(priceEl.value), 0);
+    var cost = Math.max(num(costEl.value), 0);
+    var pack = Math.max(num(packEl.value), 0);
+    var feeRate = Math.min(Math.max(num(feeEl.value), 0), 60);
+    var perDay = Math.max(num(perDayEl.value), 0);
 
-    var rate = Math.min(Math.max(num(discountEl.value), 0), 50);
-    var disc = sub * rate / 100;
-    var net = sub - disc;
-    var vatOn = vatModeEl.value === "1";
-    var vat = vatOn ? net * 0.1 : 0;
-    var total = net + vat;
+    var onApp = marginOf(price, feeRate, cost, pack);
+    var pickup = marginOf(price, 0, cost, pack);
 
-    subEl.textContent = fmt(sub);
-    discEl.textContent = "-" + fmt(disc);
-    netEl.textContent = fmt(net);
-    vatEl.textContent = vatOn ? fmt(vat) : "면세";
-    totalEl.textContent = fmt(total);
+    document.getElementById("q-price-out").textContent = fmt(price);
+    document.getElementById("q-fee-out").textContent = "-" + fmt(onApp.fee);
+    document.getElementById("q-cost-out").textContent = "-" + fmt(cost + pack);
+    document.getElementById("q-margin").textContent = fmt(onApp.margin);
+    document.getElementById("q-rate").textContent = pct(onApp.rate);
+    document.getElementById("q-days").textContent = won.format(perDay);
+    document.getElementById("q-day").textContent = fmt(onApp.margin * perDay);
 
-    // print sheet
-    document.getElementById("ps-sub").textContent = fmt(sub);
-    document.getElementById("ps-disc").textContent = "-" + fmt(disc);
-    document.getElementById("ps-net").textContent = fmt(net);
-    document.getElementById("ps-vat").textContent = vatOn ? fmt(vat) : "면세";
-    document.getElementById("ps-total").textContent = fmt(total);
-    document.getElementById("ps-client").textContent = clientEl.value.trim() || "-";
+    var rows = [
+      { label: "배달앱 (수수료 " + Math.round(feeRate) + "%)", rate: feeRate, res: onApp },
+      { label: "포장·픽업 (수수료 없음)", rate: 0, res: pickup }
+    ];
 
-    var psRows = document.getElementById("ps-rows");
-    psRows.innerHTML = "";
-    rows.forEach(function (r, i) {
+    chBody.innerHTML = "";
+    rows.forEach(function (row) {
       var tr = document.createElement("tr");
-      function td(txt, right) {
+      function td(txt, cls) {
         var c = document.createElement("td");
         c.textContent = txt;
-        if (right) c.className = "r tnum";
+        if (cls) c.className = cls;
         return c;
       }
-      tr.appendChild(td(String(i + 1)));
-      tr.appendChild(td(r.name));
-      tr.appendChild(td(won.format(r.qty), true));
-      tr.appendChild(td(won.format(r.price), true));
-      tr.appendChild(td(won.format(Math.round(r.qty * r.price)), true));
-      psRows.appendChild(tr);
+      tr.appendChild(td(row.label));
+      tr.appendChild(td(Math.round(row.rate) + "%"));
+      tr.appendChild(td(fmt(row.res.margin), "r amt"));
+      tr.appendChild(td(pct(row.res.rate), "r"));
+      chBody.appendChild(tr);
     });
   }
 
-  function drawQuoteNo() {
-    var d = new Date();
-    var y = d.getFullYear();
-    var m = String(d.getMonth() + 1).padStart(2, "0");
-    var day = String(d.getDate()).padStart(2, "0");
-    var seq = String((d.getDate() % 9) + 1).padStart(2, "0");
-    document.getElementById("ps-no").textContent = "Q-" + m + day + "-" + seq;
-    document.getElementById("ps-date").textContent =
-      y + ". " + m + ". " + day + ".";
-  }
-
-  function reset() {
-    tbody.innerHTML = "";
-    DEFAULTS.forEach(function (d) { addRow(d); });
-    discountEl.value = "0";
-    vatModeEl.value = "1";
-    recalc();
-  }
-
-  document.getElementById("q-add").addEventListener("click", function () {
-    var tr = addRow();
-    var first = tr.querySelector("input");
-    if (first) first.focus();
-    recalc();
+  [priceEl, costEl, feeEl, packEl, perDayEl].forEach(function (el) {
+    el.addEventListener("input", recalc);
   });
-
-  document.getElementById("q-reset").addEventListener("click", reset);
-
-  document.getElementById("q-print").addEventListener("click", function () {
-    recalc();
-    window.print();
-  });
-
-  clientEl.addEventListener("input", recalc);
-  discountEl.addEventListener("input", recalc);
-  vatModeEl.addEventListener("change", recalc);
 
   /* ---------- 문의 폼 → 메일 작성 ---------- */
   var MAIL_TO = "foreveryoung.tools@gmail.com";
@@ -1476,8 +1332,7 @@
 
   /* ---------- 기타 ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
-  drawQuoteNo();
-  reset();
+  recalc();
 })();
 </script>
 </body>
