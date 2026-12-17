@@ -66,6 +66,17 @@
   .tnum{font-variant-numeric:tabular-nums}
   .visually-hidden{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
 
+  /* ---------- open offer bar ---------- */
+  .open-offer{
+    display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;
+    background:var(--accent-soft); color:#7a3a18; border-bottom:1px solid #f0cdb7;
+    padding:9px 16px; font-size:.83rem; line-height:1.45; text-align:center;
+    text-decoration:none;
+  }
+  .open-offer:hover{background:#fbe8db}
+  .open-offer b{color:var(--accent-dark); font-weight:800}
+  .open-offer-go{font-weight:800; color:var(--accent-dark); white-space:nowrap}
+
   /* ---------- header ---------- */
   .site-header{
     position:sticky; top:0; z-index:50;
@@ -314,6 +325,13 @@
   .contact-grid{display:grid; gap:28px; grid-template-columns:1fr}
   .contact-card{background:#fff; color:var(--ink); border-radius:16px; padding:24px 20px; box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
   .contact-aside p{font-size:.9rem; color:#c3ccd5; margin-top:10px}
+  .contact-aside .cta-offer{
+    margin-top:16px; padding:13px 15px; border-radius:10px;
+    background:rgba(255,157,112,.12); border:1px dashed rgba(255,157,112,.5);
+    display:grid; gap:4px;
+  }
+  .contact-aside .cta-offer b{font-size:.85rem; color:#ffc7a8; letter-spacing:-.01em}
+  .contact-aside .cta-offer span{font-size:.82rem; color:#e3e9ef; margin:0; line-height:1.55}
   .contact-aside h3{font-size:clamp(1.3rem,2.6vw,1.75rem)}
   .aside-list{margin-top:20px; display:grid; gap:10px; font-size:.86rem; color:#d3dbe3}
   .aside-list li{display:flex; gap:9px}
@@ -470,6 +488,12 @@
 </head>
 <body>
 
+<a class="open-offer" href="#pricing">
+  <span aria-hidden="true">🎁</span>
+  <span><b>오픈 기념 첫 한 달 무료</b> — 맞춤 업무도구(엑셀·웹·앱) 1개월 무료 체험 후 만족 시 유료 전환</span>
+  <span class="open-offer-go">자세히 →</span>
+</a>
+
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="#top">
@@ -504,6 +528,7 @@
           <a class="btn btn-ghost" href="#demo">견적기 직접 써보기</a>
         </div>
         <ul class="hero-facts">
+          <li>첫 한 달 무료 체험</li>
           <li>납기 2~7일</li>
           <li>가격 사전 공개</li>
           <li>수정 2회 포함</li>
@@ -890,13 +915,13 @@
 
       <div class="offer">
         <div>
-          <h4>오픈 특가 — 첫 2건만 30% 할인</h4>
+          <h4>🎁 오픈 기념 첫 한 달 무료</h4>
           <p>
-            이제 막 시작한 곳이다 보니 후기가 없습니다. 그래서 처음 두 건은 30% 낮은 가격으로 진행하고,
-            대신 끝난 뒤 <b>후기 1건</b>과 <b>개인정보를 뺀 사례 소개</b>에 동의해 주시면 됩니다.
+            맞춤 업무도구(엑셀·웹·앱)를 <b>1개월 무료로 써 보시고</b>, 만족하실 때 유료로 전환하시면 됩니다.
+            오픈 기념으로 진행하는 신규 의뢰에 적용되며, 무료 체험 범위와 전환 시점은 상담 메일에서 문서로 확정합니다.
           </p>
         </div>
-        <span class="save">견적기 203,000원 / 주문앱 350,000원</span>
+        <span class="save">첫 1개월 무료 · 만족 후 유료 전환</span>
       </div>
 
       <h3 class="why-title">왜 이 가격이 가능한가 — 싸게 만드는 대신, 이렇게 줄였습니다</h3>
@@ -908,6 +933,7 @@
 
       <p class="fine">
         · 금액은 부가세 별도이며, 계약금 50% · 납품 확인 후 잔금 50%입니다.
+        · 첫 한 달 무료로 진행하는 건은 체험 기간이 끝날 때 전환 여부를 메일로 확인하고, 그때 결제 일정을 정합니다.
         · 서버 호스팅비, 도메인, 문자·AI 사용료 같은 외부 서비스 비용은 실비로 고객 부담이며, 가능한 무료 요금제로 시작합니다.
         · 범위 밖 기능 추가는 착수 전에 금액을 먼저 알려 드리고, 승인 후 진행합니다.
       </p>
@@ -1073,6 +1099,10 @@
           <span class="kicker">메일 상담</span>
           <h3>지금 쓰는 방식만 보내 주시면,<br>될지 안 될지 먼저 답장 드립니다.</h3>
           <p>상담부터 견적·납품·수정까지 <b>전부 메일로만</b> 진행합니다. 전화 통화는 하지 않고, 정한 내용은 모두 메일에 남겨 서로 확인합니다.</p>
+          <p class="cta-offer">
+            <b>🎁 오픈 기념 첫 한 달 무료</b>
+            <span>맞춤 업무도구(엑셀·웹·앱)를 1개월 무료로 써 보시고, 만족하시면 그때 유료로 전환하시면 됩니다.</span>
+          </p>
           <a class="mail-box" href="mailto:foreveryoung.tools@gmail.com?subject=%5B%ED%8F%AC%EC%97%90%EB%B2%84%EC%98%81%5D%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98">
             <span class="mail-label">문의 메일 · 전화 응대 없음</span>
             <span class="mail-addr">foreveryoung.tools@gmail.com</span>
