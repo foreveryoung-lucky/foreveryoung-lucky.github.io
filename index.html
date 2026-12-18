@@ -29,7 +29,11 @@
   "email": "foreveryoung.tools@gmail.com",
   "areaServed": { "@type": "Country", "name": "대한민국" },
   "serviceType": ["엑셀·VBA 업무 자동화 제작", "PPT·보고서 템플릿 제작", "맞춤 업무 웹도구·앱 제작"],
-  "priceRange": "90000-500000 KRW"
+  "priceRange": "90000-500000 KRW",
+  "sameAs": [
+    "https://www.youtube.com/@foreveryoung-lucky",
+    "https://foreveryoung-lucky.tistory.com/"
+  ]
 }
 </script>
 <style>
@@ -462,6 +466,42 @@
     *{transition:none !important}
   }
   :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+  /* ---------- before / after ---------- */
+  .ba{border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff; box-shadow:var(--shadow)}
+  .ba-head,.ba-row{display:grid; grid-template-columns:132px 1fr 1fr}
+  .ba-head{background:var(--paper-2); font-size:.74rem; font-weight:800; letter-spacing:.08em; color:var(--ink-3)}
+  .ba-head span{padding:12px 16px}
+  .ba-head .ba-after{color:var(--accent-dark)}
+  .ba-row{border-top:1px solid var(--line)}
+  .ba-k{font-weight:800; font-size:.86rem; padding:16px; background:var(--paper); border-right:1px solid var(--line); color:var(--ink)}
+  .ba-b,.ba-a{padding:16px; font-size:.86rem; line-height:1.6}
+  .ba-b{color:var(--ink-3)}
+  .ba-a{color:var(--ink); background:#fffdfb; border-left:1px solid var(--line); font-weight:600}
+  .ba-b::before{content:"· "; color:var(--accent); font-weight:800}
+  .ba-a::before{content:"✓ "; color:var(--ok); font-weight:800}
+  .ba-note{margin-top:14px; font-size:.8rem; color:var(--ink-3); line-height:1.6}
+  @media(max-width:720px){
+    .ba-head{display:none}
+    .ba-row{grid-template-columns:1fr; padding:14px 16px; gap:6px}
+    .ba-k{padding:0; background:none; border:0; color:var(--accent-dark); font-size:.76rem; letter-spacing:.06em}
+    .ba-b,.ba-a{padding:0; border:0; background:none}
+    .ba-a{font-weight:600}
+  }
+
+  /* ---------- videos ---------- */
+  .vid-grid{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .vid{display:flex; gap:14px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px; text-decoration:none; box-shadow:var(--shadow); transition:border-color .15s ease, transform .12s ease}
+  .vid:hover{border-color:var(--ink-3); transform:translateY(-2px)}
+  .vid img{width:92px; height:164px; object-fit:cover; border-radius:10px; flex:0 0 auto; background:#16202b}
+  .vid-side{display:flex; flex-direction:column; min-width:0}
+  .vid-side .tagline{font-size:.72rem; font-weight:800; letter-spacing:.08em; color:var(--accent)}
+  .vid h3{font-size:.95rem; margin-top:6px}
+  .vid p{margin-top:6px; font-size:.8rem; color:var(--ink-3); line-height:1.55}
+  .vid .go{margin-top:auto; padding-top:10px; font-size:.8rem; font-weight:800; color:var(--accent-dark)}
+  .vid-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+  .vid-links a{font-size:.82rem; font-weight:700; color:var(--ink-2); text-decoration:none; border:1px solid var(--line-2); border-radius:999px; padding:8px 14px; background:#fff}
+  .vid-links a:hover{border-color:var(--ink-3); color:var(--ink)}
 </style>
 </head>
 <body>
@@ -481,8 +521,8 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="#samples">만드는 것</a>
       <a href="#demo">직접 써보기</a>
+      <a href="#videos">영상</a>
       <a href="#pricing">가격</a>
-      <a href="#process">진행 방식</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
     <a class="header-cta" href="#contact">메일 상담</a>
@@ -572,6 +612,47 @@
           <p class="fix"><b>→ 범위를 좁혀</b> 2~7일에 필요한 것만 만듭니다.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section id="before-after" class="sec-white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">도입 전 / 도입 후</span>
+        <h2>같은 일을, 같은 시간에 하지 않게 됩니다</h2>
+        <p>
+          아래는 만들어 드리는 방식의 차이입니다. 줄어드는 시간은 업무량과 자료 상태에 따라 다르므로,
+          상담 때 <b>지금 걸리는 시간</b>을 기준으로 같이 계산해 드립니다.
+        </p>
+      </div>
+      <div class="ba">
+        <div class="ba-head"><span>업무</span><span>지금 (손으로)</span><span class="ba-after">도입 후 (도구로)</span></div>
+        <div class="ba-row">
+          <div class="ba-k">정산</div>
+          <div class="ba-b">채널별 파일을 하나씩 열어 금액을 대조하고, 합계가 안 맞으면 어디서 틀렸는지 처음부터 다시 찾습니다.</div>
+          <div class="ba-a">거래내역만 넣으면 채널·결제수단별 합계와 수수료가 한 번에 계산됩니다.</div>
+        </div>
+        <div class="ba-row">
+          <div class="ba-k">원가·단가</div>
+          <div class="ba-b">단가표가 바뀌면 연결된 시트마다 수식을 다시 고치고, 빠뜨린 곳을 나중에 발견합니다.</div>
+          <div class="ba-a">단가표 한 장만 고치면 원가·마진표가 한 번에 갱신됩니다.</div>
+        </div>
+        <div class="ba-row">
+          <div class="ba-k">발표·보고</div>
+          <div class="ba-b">매번 빈 슬라이드에서 순서를 새로 잡고, 발표 직전까지 문장을 다듬습니다.</div>
+          <div class="ba-a">이미 만들어 둔 32장 템플릿과 대본에 내용만 바꿔 넣으면 됩니다.</div>
+        </div>
+        <div class="ba-row">
+          <div class="ba-k">주문·배차</div>
+          <div class="ba-b">전화·카톡·메모로 흩어져 있어, 누가 언제 무엇을 시켰는지 다시 물어봅니다.</div>
+          <div class="ba-a">거래처는 앱에서 주문하고, 사장님은 한 화면에서 확인·배차합니다. 발주서는 메일로 자동 발송.</div>
+        </div>
+      </div>
+      <p class="ba-note">
+        ※ 걸리는 시간이나 줄어드는 폭을 미리 보장하지 않습니다. 지금 쓰시는 파일과 업무 순서를 보고,
+        실제로 줄일 수 있는 부분만 범위로 정해 드립니다.
+      </p>
     </div>
   </section>
 
@@ -857,6 +938,44 @@
             </ul>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos" class="sec-white">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">영상으로 보기</span>
+        <h2>30초면 어떤 도구인지 보입니다</h2>
+        <p>
+          유튜브 쇼츠로 짧게 만들어 두었습니다. 영상에 나오는 업체명·금액은 모두 <b>예시 데이터</b>이고,
+          실제로 만드는 도구의 화면 구성과 동작 방식을 보여 주는 용도입니다.
+        </p>
+      </div>
+      <div class="vid-grid">
+        <a class="vid" href="https://youtube.com/shorts/uqrEyHIVFWA" target="_blank" rel="noopener">
+          <img src="assets/video-settlement.jpg" alt="정산 자동화 쇼츠 미리보기" loading="lazy" width="480" height="854">
+          <div class="vid-side">
+            <span class="tagline">SHORTS · 30초</span>
+            <h3>정산 맞추느라 매일 1시간?</h3>
+            <p>채널·결제수단별 정산표를 거래내역만 넣어 자동으로 집계하는 화면.</p>
+            <span class="go">유튜브에서 보기 →</span>
+          </div>
+        </a>
+        <a class="vid" href="https://youtube.com/shorts/yl43bIZKwZQ" target="_blank" rel="noopener">
+          <img src="assets/video-cost.jpg" alt="원가·배달마진 쇼츠 미리보기" loading="lazy" width="480" height="854">
+          <div class="vid-side">
+            <span class="tagline">SHORTS · 26초</span>
+            <h3>배달앱 수수료 떼고 남는 게 없을 때</h3>
+            <p>원가와 배달마진을 노란 칸만 채우면 다시 계산하는 엑셀.</p>
+            <span class="go">유튜브에서 보기 →</span>
+          </div>
+        </a>
+      </div>
+      <div class="vid-links">
+        <a href="https://www.youtube.com/@foreveryoung-lucky" target="_blank" rel="noopener">유튜브 채널 @foreveryoung-lucky</a>
+        <a href="https://foreveryoung-lucky.tistory.com/" target="_blank" rel="noopener">블로그 Forever Young</a>
       </div>
     </div>
   </section>
@@ -1208,9 +1327,12 @@
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">영</span> 포에버영 <span class="brand-latin">foreveryoung</span></a>
       <div class="foot-links">
         <a href="#samples">만드는 것</a>
+        <a href="#videos">영상</a>
         <a href="#pricing">가격</a>
         <a href="#faq">자주 묻는 질문</a>
         <a href="#contact">메일 문의</a>
+        <a href="https://www.youtube.com/@foreveryoung-lucky" target="_blank" rel="noopener">유튜브</a>
+        <a href="https://foreveryoung-lucky.tistory.com/" target="_blank" rel="noopener">블로그</a>
       </div>
     </div>
     <p>
