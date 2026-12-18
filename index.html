@@ -523,6 +523,39 @@
   .vid-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
   .vid-links a{font-size:.82rem; font-weight:700; color:var(--ink-2); text-decoration:none; border:1px solid var(--line-2); border-radius:999px; padding:8px 14px; background:#fff}
   .vid-links a:hover{border-color:var(--ink-3); color:var(--ink)}
+
+  /* ---------- free excel download ---------- */
+  #free-excel{background:linear-gradient(180deg,#fff7f1 0%, #fff 100%); border-top:1px solid var(--line)}
+  .free-card{display:grid; gap:24px; grid-template-columns:1fr; background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px 22px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+  .free-card::before{content:""; position:absolute; inset:0 0 auto 0; height:5px; background:linear-gradient(90deg,var(--accent),#f0a04b)}
+  .free-badge{display:inline-flex; align-items:center; gap:6px; font-size:.76rem; font-weight:800; letter-spacing:.04em; color:#0e5e5e; background:#e3f3f1; border:1px solid #bfe0dc; border-radius:999px; padding:5px 12px}
+  .free-copy h2{font-size:clamp(1.4rem,3vw,1.95rem); margin-top:14px}
+  .free-copy > p{margin-top:12px; color:var(--ink-2); font-size:.95rem}
+  .free-points{margin-top:14px; display:grid; gap:6px}
+  .free-points li{position:relative; padding-left:20px; font-size:.88rem; color:var(--ink-2)}
+  .free-points li::before{content:"✓"; position:absolute; left:0; color:var(--ok); font-weight:900}
+  .free-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .btn-dl{font-size:1rem; padding:14px 24px}
+  .free-cta{background:#fff; color:var(--ink); border-color:var(--line-2)}
+  .free-cta:hover{border-color:var(--ink-3); background:var(--paper)}
+  .free-note{margin-top:14px; font-size:.78rem; color:var(--ink-3); line-height:1.6}
+  .free-note b{color:var(--ink-2)}
+  .free-preview{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#f7f9fc; font-size:.76rem; box-shadow:var(--shadow)}
+  .fp-title{background:#1f3864; color:#fff; font-weight:800; padding:10px 14px; font-size:.82rem}
+  .fp-sub{background:#d9e2f3; color:#1f3864; padding:7px 14px; font-weight:700}
+  .fp-row{display:grid; grid-template-columns:16px 86px 1fr; gap:8px; padding:8px 14px; border-top:1px solid #e3e8f0; align-items:center}
+  .fp-row .n{color:#6b7885; font-size:.68rem; font-weight:700}
+  .fp-row b{color:#1f3864}
+  .fp-res{color:#1b3a1f; background:#e2f0d9; border-radius:6px; padding:3px 8px; font-weight:800; text-align:center; font-variant-numeric:tabular-nums}
+  .fp-sheet{display:flex; gap:4px; padding:8px 14px; background:#eef2f7; border-top:1px solid #e3e8f0; flex-wrap:wrap}
+  .fp-sheet span{font-size:.64rem; background:#fff; border:1px solid #d6dce4; border-radius:4px; padding:2px 6px; color:#44546a}
+  .fp-sheet span:first-child{background:#1f3864; color:#fff; border-color:#1f3864}
+  @media (min-width:720px){
+    .free-card{grid-template-columns:1.2fr .8fr; padding:34px 32px; align-items:center; gap:32px}
+  }
+  @media (max-width:719px){
+    .btn-dl{flex:1 1 100%}
+  }
 </style>
 </head>
 <body>
@@ -542,6 +575,7 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="#samples">만드는 것</a>
       <a href="#demo">직접 써보기</a>
+      <a href="#free-excel">무료 자료</a>
       <a href="#videos">영상</a>
       <a href="#pricing">가격</a>
       <a href="#faq">자주 묻는 질문</a>
@@ -565,6 +599,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">메일로 상담 신청</a>
           <a class="btn btn-ghost" href="#demo">데모 도구 써보기</a>
+          <a class="btn btn-ghost" href="#free-excel">🎁 무료 엑셀 예제집</a>
         </div>
         <ul class="hero-facts">
           <li>납품 후 1개월 무상 수정</li>
@@ -1059,6 +1094,47 @@
     </div>
   </section>
 
+  <!-- FREE EXCEL DOWNLOAD -->
+  <section id="free-excel">
+    <div class="wrap">
+      <div class="free-card">
+        <div class="free-copy">
+          <span class="free-badge">🎁 무료 자료 · 실무 엑셀 함수 30선 예제집</span>
+          <h2>많이 쓰는 엑셀 함수 30개, 예제와 수식으로 한 번에</h2>
+          <p>
+            자주 쓰는 엑셀 함수 30개를 <b>실제 예제 데이터·작동하는 수식·실무 팁</b>과 함께 정리한 엑셀 파일(.xlsx)입니다.
+            집계·통계, 조회·참조, 논리·오류처리, 텍스트, 날짜·시간, 숫자·서식 6개 카테고리로 나눠 목차에서 원하는 함수로 바로 이동할 수 있습니다.
+          </p>
+          <ul class="free-points">
+            <li>SUM·VLOOKUP·IF부터 DATEDIF·EOMONTH·TEXT까지 30개 함수</li>
+            <li>초록색 결과 셀을 누르면 실제 수식이 보이고, 예제 숫자를 바꾸면 결과가 바로 다시 계산됩니다</li>
+            <li>Excel 2016 이상 · Microsoft 365 · LibreOffice Calc 호환 (수식 오류 0건 검증)</li>
+          </ul>
+          <div class="free-actions">
+            <a class="btn btn-primary btn-dl" href="assets/foreveryoung-excel-functions-30.xlsx" download="포에버영_실무_엑셀함수_30선_예제집.xlsx">⬇ 예제집 .xlsx 내려받기</a>
+            <a class="btn free-cta" href="#contact">엑셀 맞춤 제작 문의</a>
+          </div>
+          <p class="free-note">
+            이 예제집만 <b>무료</b>입니다. 회사·개인 업무에 자유롭게 활용하세요(재판매·유료 재배포 금지).
+            <b>맞춤 제작은 유료</b>이며 상담·견적은 무료입니다. 납품 후 1개월 유지보수·수정 무료.
+          </p>
+        </div>
+        <div class="free-preview" aria-hidden="true">
+          <div class="fp-title">포에버영 실무 엑셀 함수 30선 예제집</div>
+          <div class="fp-sub">목차 — 30개 함수 한눈에 보기 / 실제 수식 결과</div>
+          <div class="fp-row"><span class="n">01</span><b>SUM</b><span class="fp-res">105,800</span></div>
+          <div class="fp-row"><span class="n">07</span><b>VLOOKUP</b><span class="fp-res">6,000</span></div>
+          <div class="fp-row"><span class="n">12</span><b>IF</b><span class="fp-res">합격</span></div>
+          <div class="fp-row"><span class="n">23</span><b>TODAY</b><span class="fp-res">2026-12-18</span></div>
+          <div class="fp-row"><span class="n">27</span><b>ROUND</b><span class="fp-res">104,999</span></div>
+          <div class="fp-sheet">
+            <span>00_목차_안내</span><span>01_집계통계</span><span>02_조회참조</span><span>03_논리오류</span><span>04_텍스트</span><span>05_날짜시간</span><span>06_숫자서식</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- VIDEOS -->
   <section id="videos" class="sec-white">
     <div class="wrap">
@@ -1453,6 +1529,7 @@
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">영</span> 포에버영 <span class="brand-latin">foreveryoung</span></a>
       <div class="foot-links">
         <a href="#samples">만드는 것</a>
+        <a href="#free-excel">무료 자료</a>
         <a href="#videos">영상</a>
         <a href="#pricing">가격</a>
         <a href="#faq">자주 묻는 질문</a>
