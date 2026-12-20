@@ -529,6 +529,12 @@
   .free-card{display:grid; gap:24px; grid-template-columns:1fr; background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px 22px; box-shadow:var(--shadow); position:relative; overflow:hidden}
   .free-card::before{content:""; position:absolute; inset:0 0 auto 0; height:5px; background:linear-gradient(90deg,var(--accent),#f0a04b)}
   .free-badge{display:inline-flex; align-items:center; gap:6px; font-size:.76rem; font-weight:800; letter-spacing:.04em; color:#0e5e5e; background:#e3f3f1; border:1px solid #bfe0dc; border-radius:999px; padding:5px 12px}
+  .free-badge.vba{color:#1f3864; background:#e8eef9; border-color:#c5d3ec}
+  .free-card + .free-card{margin-top:22px}
+  .free-card.vba::before{background:linear-gradient(90deg,#1f3864,#5b7fb5)}
+  .free-card.vba .fp-title{background:#1f3864}
+  .free-card.vba .fp-sub{background:#d9e2f3; color:#1f3864}
+  .free-card.vba .fp-row b{color:#1f3864}
   .free-copy h2{font-size:clamp(1.4rem,3vw,1.95rem); margin-top:14px}
   .free-copy > p{margin-top:12px; color:var(--ink-2); font-size:.95rem}
   .free-points{margin-top:14px; display:grid; gap:6px}
@@ -599,7 +605,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">메일로 상담 신청</a>
           <a class="btn btn-ghost" href="#demo">데모 도구 써보기</a>
-          <a class="btn btn-ghost" href="#free-excel">🎁 무료 엑셀 예제집</a>
+          <a class="btn btn-ghost" href="#free-excel">🎁 무료 엑셀 자료 2종</a>
         </div>
         <ul class="hero-facts">
           <li>납품 후 1개월 무상 수정</li>
@@ -1129,6 +1135,41 @@
           <div class="fp-row"><span class="n">27</span><b>ROUND</b><span class="fp-res">104,999</span></div>
           <div class="fp-sheet">
             <span>00_목차_안내</span><span>01_집계통계</span><span>02_조회참조</span><span>03_논리오류</span><span>04_텍스트</span><span>05_날짜시간</span><span>06_숫자서식</span>
+          </div>
+        </div>
+      </div>
+      <div class="free-card vba">
+        <div class="free-copy">
+          <span class="free-badge vba">🎁 무료 자료 · 복사·붙여넣기 VBA 실무 서식집</span>
+          <h2>복사해서 붙여넣으면 바로 쓰는 실무 VBA 매크로 12종</h2>
+          <p>
+            Alt+F11 모듈에 그대로 붙여넣어 쓰는 실무 VBA 매크로 12종을 <b>코드·실무 용도·실행 전 주의사항</b>과 함께 정리한 엑셀 파일(.xlsx)입니다.
+            시트 취합·분리, 빈 행·중복 정리, 텍스트 숫자/날짜 변환, 시트별 PDF 일괄 저장, 폴더 파일 병합, 시트 목차 생성까지 — 복사·붙여넣기 3단계로 바로 씁니다.
+          </p>
+          <ul class="free-points">
+            <li>매크로 12종 — Option Explicit·주석·오류 처리(On Error)가 들어간 완성 코드</li>
+            <li>코드 셀 클릭 → Ctrl+C → Alt+F11 → [삽입]→[모듈] → Ctrl+V → F5 실행 (저장·단축키 안내 포함)</li>
+            <li>실습 예제 3장(시트취합·데이터정리·PDF일괄저장)의 건수·금액 확인 수식 오류 0건 검증</li>
+          </ul>
+          <div class="free-actions">
+            <a class="btn btn-primary btn-dl" href="assets/foreveryoung-vba-copy-paste-kit.xlsx" download="포에버영_복사붙여넣기_VBA_실무서식.xlsx">⬇ VBA 서식집 .xlsx 내려받기</a>
+            <a class="btn free-cta" href="#contact">VBA 맞춤 제작 문의</a>
+          </div>
+          <p class="free-note">
+            이 서식집만 <b>무료</b>입니다. 회사·개인 업무에 자유롭게 활용하세요(재판매·유료 재배포 금지).
+            <b>맞춤 엑셀·VBA 제작은 유료</b>이며 상담·견적 안내는 무료입니다. 납품 후 1개월 유지보수·수정 무료.
+          </p>
+        </div>
+        <div class="free-preview" aria-hidden="true">
+          <div class="fp-title">포에버영 복사·붙여넣기 VBA 실무 서식집</div>
+          <div class="fp-sub">01_VBA코드_복붙모음 — 실무 매크로 12종</div>
+          <div class="fp-row"><span class="n">01</span><b>시트 취합</b><span class="fp-res">MergeSheetsToOne</span></div>
+          <div class="fp-row"><span class="n">02</span><b>시트 분리</b><span class="fp-res">SplitSheetByColumn</span></div>
+          <div class="fp-row"><span class="n">06</span><b>PDF 저장</b><span class="fp-res">ExportEachSheetToPDF</span></div>
+          <div class="fp-row"><span class="n">08</span><b>숫자·날짜</b><span class="fp-res">ConvertTextToNumberDate</span></div>
+          <div class="fp-row"><span class="n">10</span><b>시트 목차</b><span class="fp-res">CreateSheetIndexWithLinks</span></div>
+          <div class="fp-sheet">
+            <span>00_사용안내_목차</span><span>01_VBA코드_복붙모음</span><span>02_시트취합_예제</span><span>03_데이터정리_예제</span><span>04_PDF일괄저장_예제</span>
           </div>
         </div>
       </div>
