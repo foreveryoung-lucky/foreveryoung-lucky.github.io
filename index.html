@@ -32,7 +32,9 @@
   "priceRange": "90000-500000 KRW",
   "sameAs": [
     "https://www.youtube.com/@foreveryoung-lucky",
-    "https://foreveryoung-lucky.tistory.com/"
+    "https://foreveryoung-lucky.tistory.com/",
+    "https://kmong.com/@%ED%8F%AC%EC%97%90%EB%B2%84%EC%98%81",
+    "https://soomgo.com/profile/users/19620485"
   ]
 }
 </script>
@@ -562,6 +564,25 @@
   @media (max-width:719px){
     .btn-dl{flex:1 1 100%}
   }
+
+  /* ---------- store: 크몽 판매 중 상품 ---------- */
+  #store{background:linear-gradient(180deg,#f4f7fb 0%, #fff 100%); border-top:1px solid var(--line)}
+  .store-grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .gig{display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 18px; text-decoration:none; box-shadow:var(--shadow); transition:border-color .15s ease, transform .12s ease}
+  .gig:hover{border-color:var(--accent); transform:translateY(-2px)}
+  .gig-badge{align-self:flex-start; font-size:.68rem; font-weight:800; letter-spacing:.05em; color:#0d4b8c; background:#e6f0fb; border:1px solid #c5dbf3; border-radius:999px; padding:3px 10px}
+  .gig-badge.custom{color:#7a3a18; background:var(--accent-soft); border-color:#f0cdb7}
+  .gig h3{margin-top:12px; font-size:1rem; letter-spacing:-.02em; line-height:1.4}
+  .gig p{margin-top:8px; font-size:.82rem; color:var(--ink-2); line-height:1.58; flex:1}
+  .gig-foot{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line-2)}
+  .gig-price{font-size:1.02rem; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+  .gig-price small{font-size:.68rem; color:var(--ink-3); font-weight:600; letter-spacing:0; margin-left:4px}
+  .gig .go{font-size:.78rem; font-weight:800; color:var(--accent-dark); white-space:nowrap}
+  .store-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+  .store-links a{font-size:.82rem; font-weight:700; color:var(--ink-2); text-decoration:none; border:1px solid var(--line-2); border-radius:999px; padding:8px 14px; background:#fff}
+  .store-links a:hover{border-color:var(--ink-3); color:var(--ink)}
+  .store-note{margin-top:16px; font-size:.8rem; color:var(--ink-3); line-height:1.65}
+  .store-note a{color:var(--ink-2); font-weight:700}
 </style>
 </head>
 <body>
@@ -581,6 +602,7 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="#samples">만드는 것</a>
       <a href="#demo">직접 써보기</a>
+      <a href="#store">판매 상품</a>
       <a href="#free-excel">무료 자료</a>
       <a href="#videos">영상</a>
       <a href="#pricing">가격</a>
@@ -604,6 +626,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">메일로 상담 신청</a>
+          <a class="btn btn-ghost" href="#store">판매 중인 상품 보기</a>
           <a class="btn btn-ghost" href="#demo">데모 도구 써보기</a>
           <a class="btn btn-ghost" href="#free-excel">🎁 무료 엑셀 자료 2종</a>
         </div>
@@ -1118,6 +1141,7 @@
           </ul>
           <div class="free-actions">
             <a class="btn btn-primary btn-dl" href="assets/foreveryoung-excel-functions-30.xlsx" download="포에버영_실무_엑셀함수_30선_예제집.xlsx">⬇ 예제집 .xlsx 내려받기</a>
+            <a class="btn free-cta" href="#store">판매 중인 상품 보기</a>
             <a class="btn free-cta" href="#contact">엑셀 맞춤 제작 문의</a>
           </div>
           <p class="free-note">
@@ -1153,6 +1177,7 @@
           </ul>
           <div class="free-actions">
             <a class="btn btn-primary btn-dl" href="assets/foreveryoung-vba-copy-paste-kit.xlsx" download="포에버영_복사붙여넣기_VBA_실무서식.xlsx">⬇ VBA 서식집 .xlsx 내려받기</a>
+            <a class="btn free-cta" href="#store">판매 중인 상품 보기</a>
             <a class="btn free-cta" href="#contact">VBA 맞춤 제작 문의</a>
           </div>
           <p class="free-note">
@@ -1173,6 +1198,66 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- STORE: 크몽 판매 중 상품 6건 -->
+  <section id="store">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">바로 구매 · 크몽</span>
+        <h2>크몽에서 지금 바로 살 수 있는 6가지</h2>
+        <p>
+          아래 6건은 크몽 심사를 마치고 <b>판매 중</b>인 상품입니다. 결제·진행·환불은 크몽 절차를 따르며,
+          표시 금액은 크몽 가격(부가세 포함)입니다.
+        </p>
+      </div>
+      <div class="store-grid">
+        <a class="gig" href="https://kmong.com/gig/938526" target="_blank" rel="noopener">
+          <span class="gig-badge">바로 다운로드 · PPT 템플릿</span>
+          <h3>사업계획서 5분 발표 PPT 템플릿 32장</h3>
+          <p>정부지원사업 5분 발표평가 배점 순서대로 만든 32장 장표입니다. 5분 발표 대본 템플릿과 예상 Q&amp;A 20선이 함께 들어 있습니다.</p>
+          <div class="gig-foot"><span class="gig-price">6,000원<small>부가세 포함</small></span><span class="go">크몽에서 보기 →</span></div>
+        </a>
+        <a class="gig" href="https://kmong.com/gig/938497" target="_blank" rel="noopener">
+          <span class="gig-badge">바로 다운로드 · 엑셀 템플릿</span>
+          <h3>외식업 원가와 배달마진 자동계산 엑셀</h3>
+          <p>시트 5장. 식자재 50종의 손질 수율을 반영한 원가와 메뉴 14개 × 채널 5개(홀·포장·배민·쿠팡·요기)의 배달마진을 자동으로 계산합니다.</p>
+          <div class="gig-foot"><span class="gig-price">9,000원<small>부가세 포함</small></span><span class="go">크몽에서 보기 →</span></div>
+        </a>
+        <a class="gig" href="https://kmong.com/gig/943535" target="_blank" rel="noopener">
+          <span class="gig-badge custom">맞춤 제작 · 엑셀·VBA</span>
+          <h3>엑셀 VBA 업무 자동화 및 정산 시트 맞춤 제작</h3>
+          <p>지금 쓰는 엑셀을 살려 정산·원가·이용료가 다시 계산되게 만듭니다. 시트 1~5장, SUMIFS·VLOOKUP 수식, VBA 매크로, 원가·정산 대시보드. 스탠다드 50,000원 / 디럭스 120,000원 / 프리미엄 250,000원 · 납기 2~7일.</p>
+          <div class="gig-foot"><span class="gig-price">50,000원~<small>부가세 포함</small></span><span class="go">크몽에서 보기 →</span></div>
+        </a>
+        <a class="gig" href="https://kmong.com/gig/944230" target="_blank" rel="noopener">
+          <span class="gig-badge custom">맞춤 제작 · PPT</span>
+          <h3>사업계획서 회사소개서 발표 PPT 맞춤 제작</h3>
+          <p>원고 정리부터 장표 구성·디자인·발표 대본까지 1:1로 맞춤 제작합니다. 슬라이드 10~30장, 로고·브랜드 색상 반영. 스탠다드 70,000원 / 디럭스 150,000원 / 프리미엄 280,000원 · 납기 3~7일.</p>
+          <div class="gig-foot"><span class="gig-price">70,000원~<small>부가세 포함</small></span><span class="go">크몽에서 보기 →</span></div>
+        </a>
+        <a class="gig" href="https://kmong.com/gig/943624" target="_blank" rel="noopener">
+          <span class="gig-badge custom">맞춤 제작 · 웹도구</span>
+          <h3>업무용 계산기 대시보드 웹페이지 맞춤 제작</h3>
+          <p>판매가·재료비·이용료율만 바꾸면 결과가 바로 나오는 반응형 계산기·대시보드 웹페이지입니다. 스탠다드 90,000원 / 디럭스 190,000원 / 프리미엄 350,000원 · 납기 2~7일.</p>
+          <div class="gig-foot"><span class="gig-price">90,000원~<small>부가세 포함</small></span><span class="go">크몽에서 보기 →</span></div>
+        </a>
+        <a class="gig" href="https://kmong.com/gig/944310" target="_blank" rel="noopener">
+          <span class="gig-badge custom">맞춤 제작 · 웹앱</span>
+          <h3>소상공인 매장 주문 재고관리 웹앱 맞춤 제작</h3>
+          <p>손으로 쓰던 주문·재고·발주 기록을 휴대폰과 PC에서 바로 쓰는 웹앱으로 만듭니다. 주문·재고 화면 2종, 발주·입출고 이력, 직원 계정·권한. 스탠다드 150,000원 / 디럭스 300,000원 / 프리미엄 500,000원 · 납기 3~7일.</p>
+          <div class="gig-foot"><span class="gig-price">150,000원~<small>부가세 포함</small></span><span class="go">크몽에서 보기 →</span></div>
+        </a>
+      </div>
+      <div class="store-links">
+        <a href="https://soomgo.com/profile/users/19620485" target="_blank" rel="noopener">숨고 프로필·포트폴리오에서 보기 →</a>
+        <a href="https://kmong.com/@%ED%8F%AC%EC%97%90%EB%B2%84%EC%98%81" target="_blank" rel="noopener">크몽 전문가 페이지에서 보기 →</a>
+      </div>
+      <p class="store-note">
+        상담·견적 안내는 무료이고, 맞춤 제작은 유료입니다. 납품 후 1개월 유지보수·수정은 무료로 지원합니다.<br>
+        직접 계약(메일 상담)으로 진행할 때의 범위와 금액은 <a href="#pricing">가격표</a>를 참고해 주세요(직접 계약 금액은 부가세 별도).
+      </p>
     </div>
   </section>
 
@@ -1588,6 +1673,7 @@
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">영</span> 포에버영 <span class="brand-latin">foreveryoung</span></a>
       <div class="foot-links">
         <a href="#samples">만드는 것</a>
+        <a href="#store">판매 상품</a>
         <a href="#free-excel">무료 자료</a>
         <a href="#videos">영상</a>
         <a href="#pricing">가격</a>
@@ -1595,12 +1681,14 @@
         <a href="#contact">메일 문의</a>
         <a href="https://www.youtube.com/@foreveryoung-lucky" target="_blank" rel="noopener">유튜브</a>
         <a href="https://foreveryoung-lucky.tistory.com/" target="_blank" rel="noopener">블로그</a>
+        <a href="https://kmong.com/@%ED%8F%AC%EC%97%90%EB%B2%84%EC%98%81" target="_blank" rel="noopener">크몽</a>
+        <a href="https://soomgo.com/profile/users/19620485" target="_blank" rel="noopener">숨고</a>
       </div>
     </div>
     <p>
       포에버영(foreveryoung) · 소상공인·중소업체 맞춤 업무 자동화 · 엑셀·VBA · PPT·보고서 템플릿 · 업무 웹도구·앱<br>
       문의 <a href="mailto:foreveryoung.tools@gmail.com">foreveryoung.tools@gmail.com</a> (메일 전용 · 전화 응대 없음)<br>
-      상호·대표·사업자등록번호는 실제 판매 시작 전에 확정해 기재합니다.
+      상호·대표·사업자등록번호 등 사업자 정보는 계약 전에 안내드립니다.
     </p>
     <p class="disclaimer" style="color:#8c99a6">
       <b>납품물 사용권</b> · 1개 사업장(도메인 1개) 전용 · 제3자 양도·재판매·재배포 금지
