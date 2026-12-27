@@ -100,6 +100,8 @@
   .site-nav{display:flex; gap:22px; margin-left:auto; font-size:.9rem; color:#c3ccd5}
   .site-nav a{text-decoration:none; padding:4px 0; border-bottom:1px solid transparent}
   .site-nav a:hover{color:#fff; border-bottom-color:var(--accent)}
+  .site-nav .nav-store{display:none}
+  @media (min-width:1024px){ .site-nav .nav-store{display:block} }
   .header-cta{
     display:inline-flex; align-items:center; gap:6px;
     background:var(--accent); color:#fff; text-decoration:none;
@@ -602,7 +604,7 @@
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="#samples">만드는 것</a>
       <a href="#demo">직접 써보기</a>
-      <a href="#store">판매 상품</a>
+      <a class="nav-store" href="#store">판매 상품</a>
       <a href="#free-excel">무료 자료</a>
       <a href="#videos">영상</a>
       <a href="#pricing">가격</a>
