@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>놓치지말자 출/퇴근버스</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F5;
+    --fill-strong: #E7EAEE;
+    --text: #111214;
+    --quiet: #5E646D;
+    --faint: #8C939D;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --accent: #0F62FE;
+    --green: #147A43;
+    --green-bg: #E7F5ED;
+    --amber: #A15C00;
+    --amber-bg: #FFF3E0;
+    --red: #C62828;
+    --red-bg: #FDECEA;
+    --r-card: 20px;
+    --r-part: 12px;
+    --r-pill: 9999px;
+    --shadow-float: 0 8px 28px rgb(0 0 0 / .16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --fill-strong: rgb(255 255 255 / .14);
+      --text: #F4F5F7;
+      --quiet: #B0B6C0;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --accent: #6EA8FF;
+      --green: #69D193;
+      --green-bg: rgb(105 209 147 / .16);
+      --amber: #FFBE5C;
+      --amber-bg: rgb(255 190 92 / .16);
+      --red: #FF7B7B;
+      --red-bg: rgb(255 123 123 / .16);
+      --shadow-float: 0 8px 28px rgb(0 0 0 / .45);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: none;
+  }
+  button { cursor: pointer; }
+  button:active { transform: scale(.97); }
+  button, a { transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 120ms ease-out; }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--key);
+  }
+
+  .app {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 2px;
+  }
+  .title-wrap { min-width: 0; }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .meta-line {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .mode-btn {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--r-pill);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mode-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border-radius: var(--r-card);
+    padding: 16px;
+  }
+  .section-title {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .quiet { color: var(--quiet); font-size: 12px; font-weight: 400; }
+
+  /* Notice */
+  .notice {
+    background: var(--card);
+    border-radius: var(--r-part);
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--quiet);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .notice strong { color: var(--text); font-weight: 600; }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .time-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--fill);
+    border-radius: var(--r-part);
+    padding: 4px 8px;
+    min-height: 44px;
+  }
+  .time-input {
+    width: 40px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 4px 2px;
+    border-radius: 8px;
+  }
+  .select-pill {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--r-part);
+    background: var(--fill);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .chip-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--r-pill);
+    background: var(--fill);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .chip-btn.selected, .chip-btn.primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .chip-btn.danger {
+    background: var(--red-bg);
+    color: var(--red);
+  }
+  .chip-btn.sm {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  /* Horizontal scroll strip */
+  .scroll-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    min-width: 0;
+    scrollbar-width: none;
+  }
+  .scroll-row::-webkit-scrollbar { display: none; }
+
+  /* Stop grid */
+  .stops-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .stop-chip {
+    min-height: 42px;
+    padding: 0 14px;
+    border-radius: var(--r-pill);
+    background: var(--fill);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .stop-chip.selected {
+    background: var(--key);
+    color: var(--on-key);
+    font-weight: 700;
+  }
+
+  /* Layout grid on wide screens */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 780px) {
+    .main-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      align-items: start;
+    }
+  }
+
+  /* Next bus card */
+  .next-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .next-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .big-time {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .big-unit {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-left: 6px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .badge.green { background: var(--green-bg); color: var(--green); }
+  .badge.amber { background: var(--amber-bg); color: var(--amber); }
+  .badge.red { background: var(--red-bg); color: var(--red); }
+
+  .fav-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: var(--r-pill);
+    background: var(--fill);
+    font-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .fav-btn.on { color: var(--red); background: var(--red-bg); }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--fill);
+    border-radius: var(--r-part);
+    font-size: 12px;
+  }
+  .tl-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--quiet);
+  }
+  .tl-item.here {
+    color: var(--text);
+    font-weight: 700;
+  }
+  .tl-arrow { color: var(--faint); }
+
+  /* Bus list rows */
+  .bus-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bus-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    border-radius: var(--r-part);
+    background: var(--fill);
+  }
+  .bus-row-main { min-width: 0; flex: 1; }
+  .bus-row-time {
+    font-size: 18px;
+    font-weight: 700;
+    margin-right: 8px;
+  }
+  .bus-row-sub {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+
+  /* Empty state */
+  .empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+
+  /* Editor Styles */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .input, .textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: var(--r-part);
+    background: var(--fill);
+    font-size: 14px;
+  }
+  .textarea {
+    min-height: 88px;
+    resize: vertical;
+    line-height: 1.45;
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .route-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    border-radius: var(--r-part);
+    background: var(--fill);
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+  }
+  .route-item.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .route-item.active .quiet { color: var(--on-key); opacity: .75; }
+  .sched-card {
+    background: var(--fill);
+    border-radius: var(--r-part);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sched-times-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 8px;
+  }
+  .stop-time-box {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .stop-time-box span {
+    font-size: 11px;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stop-time-box input {
+    min-height: 40px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: var(--card);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .divider {
+    height: 1px;
+    background: var(--fill-strong);
+    margin: 12px 0;
+  }
+
+  /* Inline confirm & Toast */
+  .confirm-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: var(--r-part);
+    background: var(--red-bg);
+    color: var(--red);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--key);
+    color: var(--on-key);
+    padding: 12px 18px;
+    border-radius: var(--r-pill);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-float);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+    z-index: 100;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .hidden { display: none !important; }
+  .hint { font-size: 12px; color: var(--quiet); margin: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="title-wrap">
+      <h1>놓치지말자 출/퇴근버스</h1>
+      <div class="meta-line" id="meta-line"></div>
+    </div>
+    <button class="mode-btn" id="mode-toggle" type="button">노선·시간 수정</button>
+  </header>
+
+  <div class="notice" id="notice-bar">
+    <div><strong>공지</strong> <span id="notice-text"></span></div>
+  </div>
+
+  <!-- VIEW MODE -->
+  <div id="view-mode">
+    <div class="card">
+      <div class="controls">
+        <div class="time-group" aria-label="기준 시간">
+          <input class="time-input" id="time-hour" type="number" min="0" max="23" inputmode="numeric" aria-label="시">
+          <span class="quiet">:</span>
+          <input class="time-input" id="time-min" type="number" min="0" max="59" inputmode="numeric" aria-label="분">
+        </div>
+        <button class="chip-btn" id="btn-now" type="button">현재시간</button>
+        <select class="select-pill" id="day-select" aria-label="요일">
+          <option value="1">월요일</option>
+          <option value="2">화요일</option>
+          <option value="3">수요일</option>
+          <option value="4">목요일</option>
+          <option value="5">금요일</option>
+          <option value="6">토요일</option>
+          <option value="0">일요일</option>
+        </select>
+        <button class="chip-btn" id="btn-today" type="button">오늘</button>
+        <button class="chip-btn" id="btn-holiday" type="button" aria-pressed="false">공휴일 꺼짐</button>
+      </div>
+    </div>
+
+    <div class="scroll-row" id="dir-tabs" style="margin-top:12px;"></div>
+
+    <div class="main-grid" style="margin-top:12px;">
+      <!-- Left: Stops -->
+      <div class="card" id="stops-card">
+        <div class="section-title">
+          <span>탑승 정류장 선택</span>
+          <span class="quiet" id="stops-count"></span>
+        </div>
+        <div class="stops-grid" id="stops-grid"></div>
+      </div>
+
+      <!-- Right: Results / Favorites -->
+      <div id="results-col" style="display:flex; flex-direction:column; gap:12px; min-width:0;">
+        <div class="card" id="next-card">
+          <div class="empty" id="placeholder-msg">정류장을 선택하면 가장 빠른 버스를 바로 보여드려요.</div>
+          <div id="next-content" class="hidden"></div>
+        </div>
+        <div class="card hidden" id="upcoming-card">
+          <div class="section-title">
+            <span>이후 출발 버스</span>
+            <span class="quiet" id="upcoming-count"></span>
+          </div>
+          <div class="bus-list" id="upcoming-list"></div>
+        </div>
+        <div class="card hidden" id="fav-card">
+          <div class="section-title">
+            <span>즐겨찾기</span>
+            <span class="quiet" id="fav-count"></span>
+          </div>
+          <div class="bus-list" id="fav-list"></div>
+          <div class="empty hidden" id="fav-empty">즐겨찾기가 없어요. 버스 목록의 ♡를 눌러 추가해 보세요.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT MODE -->
+  <div id="edit-mode" class="hidden">
+    <div class="scroll-row" id="edit-subtabs" style="margin-bottom:12px;">
+      <button class="chip-btn selected" data-sub="routes" type="button">노선·시간표 수정</button>
+      <button class="chip-btn" data-sub="notice" type="button">공지·반영일</button>
+      <button class="chip-btn" data-sub="backup" type="button">백업·초기화</button>
+    </div>
+
+    <!-- Sub 1: Routes & Schedules -->
+    <div id="sub-routes" class="main-grid">
+      <div class="card">
+        <div class="section-title">
+          <span>노선 목록 <span class="quiet" id="edit-route-count"></span></span>
+          <button class="chip-btn primary sm" id="btn-new-route" type="button">+ 새 노선</button>
+        </div>
+        <input class="input" id="route-search" type="search" placeholder="노선명·정류장 검색" style="margin-bottom:10px;">
+        <div class="bus-list" id="edit-route-list"></div>
+      </div>
+
+      <div class="card" id="route-editor-card">
+        <div class="empty" id="route-editor-empty">왼쪽에서 수정할 노선을 선택하거나 '+ 새 노선'을 눌러 주세요.</div>
+        <div id="route-editor-body" class="hidden">
+          <div class="section-title">
+            <span id="editor-heading">노선 편집</span>
+            <button class="chip-btn danger sm" id="btn-del-route" type="button">노선 삭제</button>
+          </div>
+          <div id="del-route-confirm" class="confirm-bar hidden" style="margin-bottom:12px;">
+            <span>이 노선을 삭제할까요?</span>
+            <div class="btn-row">
+              <button class="chip-btn sm" id="btn-del-route-cancel" type="button">취소</button>
+              <button class="chip-btn danger sm" id="btn-del-route-yes" type="button">삭제</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ed-name">노선명</label>
+            <input class="input" id="ed-name" type="text" placeholder="예: 고덕시티 출근 셔틀">
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="ed-company">회사</label>
+              <select class="input" id="ed-company">
+                <option value="물산">물산</option>
+                <option value="E&A">E&A</option>
+                <option value="공통">공통</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ed-direction">구분</label>
+              <select class="input" id="ed-direction">
+                <option value="출근">출근</option>
+                <option value="퇴근">퇴근</option>
+                <option value="순환">순환</option>
+                <option value="중식">중식</option>
+                <option value="교육장 순환">교육장 순환</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ed-stops">정류장 순서 (쉼표로 구분)</label>
+            <input class="input" id="ed-stops" type="text" placeholder="예: 서정리역, 고덕시티, 하이브, 1캠프">
+            <p class="hint">정류장 이름을 바꾼 뒤 '기본 정보 저장'을 누르면 아래 시간표 칸에 바로 반영돼요.</p>
+          </div>
+          <div class="btn-row">
+            <button class="chip-btn primary" id="btn-save-route-meta" type="button">기본 정보 저장</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="section-title">
+            <span>시간표 <span class="quiet" id="ed-sched-count"></span></span>
+            <div class="btn-row">
+              <button class="chip-btn sm" id="btn-toggle-bulk" type="button">엑셀 복붙 추가</button>
+              <button class="chip-btn primary sm" id="btn-add-sched" type="button">+ 회차 추가</button>
+            </div>
+          </div>
+
+          <!-- Bulk paste box -->
+          <div id="bulk-box" class="sched-card hidden" style="margin-bottom:12px;">
+            <div class="field" style="margin-bottom:4px;">
+              <label for="bulk-cond">운행 조건</label>
+              <select class="input" id="bulk-cond"></select>
+            </div>
+            <div class="field" style="margin-bottom:4px;">
+              <label for="bulk-text">시간표 붙여넣기 (한 줄에 1회차, 탭 또는 쉼표 구분)</label>
+              <textarea class="textarea" id="bulk-text" placeholder="예:&#10;06:10, 06:15, 06:22, 06:30&#10;06:30, -, 06:42, 06:50"></textarea>
+              <p class="hint" id="bulk-stop-order"></p>
+            </div>
+            <div class="btn-row">
+              <button class="chip-btn primary sm" id="btn-bulk-apply" type="button">일괄 추가</button>
+              <button class="chip-btn sm" id="btn-bulk-cancel" type="button">닫기</button>
+            </div>
+          </div>
+
+          <!-- New schedule form -->
+          <div id="new-sched-box" class="sched-card hidden" style="margin-bottom:12px;">
+            <div class="field" style="margin-bottom:4px;">
+              <label for="new-sched-cond">새 회차 운행 조건</label>
+              <select class="input" id="new-sched-cond"></select>
+            </div>
+            <div class="sched-times-grid" id="new-sched-times"></div>
+            <div class="btn-row">
+              <button class="chip-btn primary sm" id="btn-new-sched-save" type="button">추가 저장</button>
+              <button class="chip-btn sm" id="btn-new-sched-cancel" type="button">취소</button>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:8px;">
+            <label for="ed-cond-filter">조건 필터</label>
+            <select class="input" id="ed-cond-filter"></select>
+          </div>
+
+          <div class="bus-list" id="ed-sched-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub 2: Notice & Dates -->
+    <div id="sub-notice" class="card hidden">
+      <div class="section-title">공지사항 및 반영 날짜 수정</div>
+      <div class="row-2">
+        <div class="field">
+          <label for="meta-mulsan">물산 노선 반영일</label>
+          <input class="input" id="meta-mulsan" type="text" placeholder="예: 2026.12.28">
+        </div>
+        <div class="field">
+          <label for="meta-ena">E&A 노선 반영일</label>
+          <input class="input" id="meta-ena" type="text" placeholder="예: 2026.12.08">
+        </div>
+      </div>
+      <div class="field">
+        <label for="meta-notice">상단 공지 문구</label>
+        <input class="input" id="meta-notice" type="text" placeholder="예: 26.12.28 일자 기준 업데이트 완료">
+      </div>
+      <div class="btn-row">
+        <button class="chip-btn primary" id="btn-save-meta" type="button">저장하기</button>
+      </div>
+    </div>
+
+    <!-- Sub 3: Backup & Reset -->
+    <div id="sub-backup" class="card hidden">
+      <div class="section-title">백업 · 불러오기 · 초기화</div>
+      <p class="hint" style="margin-bottom:12px;">수정한 내용은 이 앱에 자동 저장돼요. 다른 곳으로 옮기거나 백업하고 싶을 때 JSON 파일로 저장할 수 있어요.</p>
+      <div class="btn-row" style="margin-bottom:16px;">
+        <a class="chip-btn primary" id="btn-export-json" download="commute-bus-data.json" href="#">JSON 파일로 백업</a>
+        <label class="chip-btn" for="import-file" style="cursor:pointer;">JSON 파일 불러오기</label>
+        <input id="import-file" type="file" accept=".json,application/json" class="hidden">
+      </div>
+      <div class="field">
+        <label for="import-text">또는 JSON 텍스트 붙여넣기</label>
+        <textarea class="textarea" id="import-text" placeholder='{"meta": ..., "routes": [...]}'></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="chip-btn" id="btn-import-text" type="button">텍스트 적용</button>
+        <button class="chip-btn danger" id="btn-reset-all" type="button">기본 노선으로 초기화</button>
+      </div>
+      <div id="reset-confirm" class="confirm-bar hidden" style="margin-top:12px;">
+        <span>수정한 노선과 공지가 모두 기본값(2026.12.28 기준)으로 돌아가요.</span>
+        <div class="btn-row">
+          <button class="chip-btn sm" id="btn-reset-cancel" type="button">취소</button>
+          <button class="chip-btn danger sm" id="btn-reset-yes" type="button">초기화</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DEFAULT_META = {
+  mulsanDate: '2026.12.28',
+  enaDate: '2026.12.08',
+  notice: '26.12.28 일자 기준 업데이트 완료 (직접 수정 가능)'
+};
+
+const CONDITIONS = [
+  '월요일~금요일 운행',
+  '월요일~토요일 운행',
+  '토요일 운행',
+  '일요일 운행',
+  '화요일~금요일 운행',
+  '화요일~토요일 퇴근',
+  '토요일 / 공휴일 미운행',
+  '토요일 / 주중 공휴일 운행',
+  '토요일 / 주중 공휴일 미운행'
+];
+
+const DIRECTIONS = ['출근', '퇴근', '순환', '중식', '교육장 순환'];
+const DEFAULT_ROUTES = [{"id":"r01","name":"고덕시티, 서정리역, 하이브 출근 셔틀버스시간표","company":"물산","direction":"출근","stops":["서정리역","고덕시티","롯데캐슬","자이센트로","풍경채","하이브","CU편의점","1캠프"],"schedules":[{"condition":"토요일 운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"05:00","CU편의점":"05:06","1캠프":"05:10"}},{"condition":"토요일 운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":"05:00","하이브":"05:05","CU편의점":"05:11","1캠프":"05:15"}},{"condition":"토요일 운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"05:15","CU편의점":"05:21","1캠프":"05:22"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"05:15","CU편의점":"05:21","1캠프":"05:25"}},{"condition":"월요일~토요일 운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"05:30","CU편의점":"05:36","1캠프":"05:40"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"05:40","CU편의점":"05:46","1캠프":"05:50"}},{"condition":"월요일~토요일 운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"05:45","CU편의점":"05:51","1캠프":"05:55"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":"05:30","고덕시티":"05:35","롯데캐슬":"05:37","자이센트로":"05:40","풍경채":"05:46","하이브":"05:51","CU편의점":"05:57","1캠프":"06:01"}},{"condition":"월요일~토요일 운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"06:00","CU편의점":"06:06","1캠프":"06:10"}},{"condition":"월요일~토요일 운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":"05:55","하이브":"06:02","CU편의점":"06:08","1캠프":"06:12"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"06:05","CU편의점":"06:11","1캠프":"06:15"}},{"condition":"월요일~토요일 운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"06:08","CU편의점":"06:14","1캠프":"06:18"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"06:11","CU편의점":"06:17","1캠프":"06:21"}},{"condition":"월요일~토요일 운행","times":{"서정리역":"05:50","고덕시티":"05:55","롯데캐슬":"05:57","자이센트로":"06:00","풍경채":"06:06","하이브":"06:15","CU편의점":"06:21","1캠프":"06:25"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"06:18","CU편의점":"06:23","1캠프":"06:26"}},{"condition":"월요일~토요일 운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"06:20","CU편의점":"06:25","1캠프":"06:28"}},{"condition":"월요일~토요일 운행","times":{"서정리역":"06:05","고덕시티":"06:07","롯데캐슬":"06:11","자이센트로":"06:14","풍경채":"06:20","하이브":"06:25","CU편의점":"06:31","1캠프":"06:35"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"06:28","CU편의점":"06:33","1캠프":"06:43"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"06:30","CU편의점":"06:36","1캠프":"06:40"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"06:32","CU편의점":"06:38","1캠프":"06:42"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"06:35","CU편의점":"06:40","1캠프":"06:44"}},{"condition":"월요일~토요일 운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":"06:30","하이브":"06:36","CU편의점":"06:41","1캠프":"06:45"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"06:42","CU편의점":"06:48","1캠프":"06:53"}},{"condition":"월요일~토요일 운행","times":{"서정리역":"06:25","고덕시티":"06:30","롯데캐슬":"06:32","자이센트로":"06:35","풍경채":"06:41","하이브":"06:46","CU편의점":"06:51","1캠프":"06:55"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":"06:40","고덕시티":"06:45","롯데캐슬":"06:47","자이센트로":"06:50","풍경채":"06:56","하이브":"07:02","CU편의점":"07:08","1캠프":"07:12"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"07:15","CU편의점":"07:21","1캠프":"07:25"}},{"condition":"토요일 / 공휴일 미운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"07:20","CU편의점":"07:26","1캠프":"07:30"}},{"condition":"월요일~토요일 운행","times":{"서정리역":"07:05","고덕시티":"07:10","롯데캐슬":"07:12","자이센트로":"07:15","풍경채":"07:21","하이브":"07:30","CU편의점":"07:34","1캠프":"07:38"}},{"condition":"월요일~금요일 운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"07:35","CU편의점":"07:40","1캠프":"07:50"}},{"condition":"월요일~금요일 운행","times":{"서정리역":null,"고덕시티":null,"롯데캐슬":null,"자이센트로":null,"풍경채":null,"하이브":"07:40","CU편의점":"07:44","1캠프":"07:48"}}]},{"id":"r02","name":"2 Shift 출근 셔틀버스시간표","company":"물산","direction":"출근","stops":["아이파크","헤리움","하이브","CU편의점"],"schedules":[{"condition":"월요일~토요일 운행","times":{"아이파크":"04:00","헤리움":"04:10","하이브":"04:15","CU편의점":"04:20"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"04:03","헤리움":"04:13","하이브":"04:18","CU편의점":"04:23"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"04:05","헤리움":"04:15","하이브":"04:20","CU편의점":"04:25"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"08:10","헤리움":"08:20","하이브":"08:25","CU편의점":"08:30"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"09:10","헤리움":"09:20","하이브":"09:25","CU편의점":"09:30"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"11:05","헤리움":"11:15","하이브":"11:20","CU편의점":"11:25"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"12:10","헤리움":"12:20","하이브":"12:25","CU편의점":"12:30"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"13:05","헤리움":"13:15","하이브":"13:20","CU편의점":"13:25"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"16:50","헤리움":"17:00","하이브":"17:05","CU편의점":"17:10"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"18:00","헤리움":"18:10","하이브":"18:15","CU편의점":"18:20"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"19:00","헤리움":"19:10","하이브":"19:15","CU편의점":"19:20"}},{"condition":"토요일 / 주중 공휴일 운행","times":{"아이파크":"12:10","헤리움":"12:20","하이브":"12:25","CU편의점":"12:30"}},{"condition":"토요일 / 주중 공휴일 운행","times":{"아이파크":"14:10","헤리움":"14:20","하이브":"14:25","CU편의점":"14:30"}},{"condition":"토요일 / 주중 공휴일 운행","times":{"아이파크":"16:10","헤리움":"16:20","하이브":"16:25","CU편의점":"16:30"}}]},{"id":"r03","name":"아이파크 출근 셔틀버스시간표","company":"물산","direction":"출근","stops":["아이파크","헤리움"],"schedules":[{"condition":"월요일~토요일 운행","times":{"아이파크":"05:00","헤리움":"05:10"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:10","헤리움":"05:20"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:35","헤리움":"05:45"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:55","헤리움":"06:05"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:05","헤리움":"06:15"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:15","헤리움":"06:25"}}]},{"id":"r04","name":"고덕시티 퇴근 셔틀버스시간표","company":"물산","direction":"퇴근","stops":["1캠프","LH17","헤리움","하이브 후문","자연앤자이","고덕파라곤 후문","롯데캐슬","고덕시티"],"schedules":[{"condition":"월요일~금요일 운행","times":{"1캠프":"16:00","LH17":"16:07","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"16:30","LH17":"16:37","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"17:00","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"17:00","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"17:05","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":null,"LH17":"17:10","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"17:10","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":null,"LH17":"17:20","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"17:20","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":null,"LH17":"17:30","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"17:30","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":null,"LH17":"17:40","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"17:40","LH17":"17:47","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"17:50","LH17":"17:57","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"18:10","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":null,"LH17":"18:15","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"18:15","LH17":"18:22","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"18:20","LH17":"18:27","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"18:30","LH17":"18:37","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"19:05","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"19:08","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"19:10","LH17":"19:17","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"19:20","LH17":"19:27","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"20:10","LH17":"20:17","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"월요일~금요일 운행","times":{"1캠프":"21:10","LH17":"21:17","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"토요일 운행","times":{"1캠프":"15:00","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"토요일 운행","times":{"1캠프":"15:05","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"토요일 운행","times":{"1캠프":"15:10","LH17":"15:17","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"토요일 운행","times":{"1캠프":"15:40","LH17":"15:47","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"토요일 운행","times":{"1캠프":"16:05","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"토요일 운행","times":{"1캠프":"16:10","LH17":null,"헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"토요일 운행","times":{"1캠프":"16:10","LH17":"16:17","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"토요일 운행","times":{"1캠프":"16:25","LH17":"16:32","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"토요일 운행","times":{"1캠프":"16:45","LH17":"16:52","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"토요일 운행","times":{"1캠프":null,"LH17":"17:10","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}},{"condition":"토요일 운행","times":{"1캠프":"17:10","LH17":"17:17","헤리움":null,"하이브 후문":null,"자연앤자이":null,"고덕파라곤 후문":null,"롯데캐슬":null,"고덕시티":null}}]},{"id":"r05","name":"2 Shift 퇴근 셔틀버스시간표","company":"물산","direction":"퇴근","stops":["1캠프","LH17","하이브","헤리움"],"schedules":[{"condition":"월요일~금요일 운행","times":{"1캠프":"14:10","LH17":"14:17","하이브":"14:22","헤리움":"14:27"}},{"condition":"월요일~금요일 운행","times":{"1캠프":"15:00","LH17":"15:07","하이브":"15:12","헤리움":"15:17"}},{"condition":"월요일~금요일 운행","times":{"1캠프":"22:10","LH17":"22:17","하이브":"22:22","헤리움":"22:27"}},{"condition":"월요일~금요일 운행","times":{"1캠프":"23:10","LH17":"23:17","하이브":"23:22","헤리움":"23:27"}},{"condition":"월요일~금요일 운행","times":{"1캠프":"23:40","LH17":"23:47","하이브":"23:52","헤리움":"23:57"}},{"condition":"월요일~금요일 운행","times":{"1캠프":"00:10","LH17":"00:17","하이브":"00:22","헤리움":"00:27"}},{"condition":"화요일~토요일 퇴근","times":{"1캠프":"05:10","LH17":"05:17","하이브":"05:22","헤리움":"05:27"}},{"condition":"화요일~토요일 퇴근","times":{"1캠프":"06:10","LH17":"06:17","하이브":"06:22","헤리움":"06:27"}},{"condition":"화요일~토요일 퇴근","times":{"1캠프":"07:10","LH17":"07:17","하이브":"07:22","헤리움":"07:27"}},{"condition":"토요일 / 주중 공휴일 운행","times":{"1캠프":"14:05","LH17":"14:12","하이브":"14:17","헤리움":"14:23"}},{"condition":"토요일 / 주중 공휴일 운행","times":{"1캠프":"14:10","LH17":"14:17","하이브":"14:22","헤리움":"14:27"}},{"condition":"토요일 / 주중 공휴일 운행","times":{"1캠프":"17:40","LH17":"17:47","하이브":"17:53","헤리움":"17:57"}},{"condition":"토요일 / 주중 공휴일 운행","times":{"1캠프":"22:10","LH17":"22:17","하이브":"22:22","헤리움":"22:27"}},{"condition":"토요일 / 주중 공휴일 운행","times":{"1캠프":"00:10","LH17":"00:17","하이브":"00:22","헤리움":"00:27"}}]},{"id":"r06","name":"아이파크 퇴근 셔틀버스시간표","company":"물산","direction":"퇴근","stops":["1캠프"],"schedules":[{"condition":"월요일~금요일 운행","times":{"1캠프":"16:10"}},{"condition":"월요일~금요일 운행","times":{"1캠프":"17:05"}},{"condition":"월요일~금요일 운행","times":{"1캠프":"18:05"}},{"condition":"월요일~금요일 운행","times":{"1캠프":"19:05"}},{"condition":"월요일~금요일 운행","times":{"1캠프":"20:10"}},{"condition":"토요일 / 주중 공휴일 운행","times":{"1캠프":"15:15"}},{"condition":"토요일 / 주중 공휴일 운행","times":{"1캠프":"16:05"}},{"condition":"토요일 / 주중 공휴일 운행","times":{"1캠프":"17:05"}}]},{"id":"r07","name":"단지 순환셔틀 - 1","company":"물산","direction":"순환","stops":["1캠프","사무2동","평택캠프","서측모듈샵장","첨단로 사거리","1캠프"],"schedules":[{"condition":"월요일~토요일 운행","times":{"1캠프":"04:00","사무2동":"04:02","평택캠프":"04:07","서측모듈샵장":null,"첨단로 사거리":"04:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"04:30","사무2동":"04:32","평택캠프":"04:37","서측모듈샵장":null,"첨단로 사거리":"04:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"05:00","사무2동":"05:02","평택캠프":"05:07","서측모듈샵장":null,"첨단로 사거리":"05:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"05:30","사무2동":"05:32","평택캠프":"05:37","서측모듈샵장":null,"첨단로 사거리":"05:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"06:00","사무2동":"06:02","평택캠프":"06:07","서측모듈샵장":null,"첨단로 사거리":"06:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"06:15","사무2동":"06:17","평택캠프":"06:22","서측모듈샵장":null,"첨단로 사거리":"06:30"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"06:30","사무2동":"06:32","평택캠프":"06:37","서측모듈샵장":null,"첨단로 사거리":"06:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"06:45","사무2동":"06:47","평택캠프":"06:52","서측모듈샵장":null,"첨단로 사거리":"07:00"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"07:00","사무2동":"07:02","평택캠프":"07:07","서측모듈샵장":null,"첨단로 사거리":"07:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"07:15","사무2동":"07:17","평택캠프":"07:22","서측모듈샵장":null,"첨단로 사거리":"07:30"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"07:30","사무2동":"07:32","평택캠프":"07:37","서측모듈샵장":null,"첨단로 사거리":"07:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"07:45","사무2동":"07:47","평택캠프":"07:52","서측모듈샵장":null,"첨단로 사거리":"08:00"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"08:00","사무2동":"08:02","평택캠프":"08:07","서측모듈샵장":null,"첨단로 사거리":"08:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"08:15","사무2동":"08:17","평택캠프":"08:22","서측모듈샵장":null,"첨단로 사거리":"08:30"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"08:30","사무2동":"08:32","평택캠프":"08:37","서측모듈샵장":null,"첨단로 사거리":"08:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"08:45","사무2동":"08:47","평택캠프":"08:52","서측모듈샵장":null,"첨단로 사거리":"09:00"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"09:00","사무2동":"09:02","평택캠프":"09:07","서측모듈샵장":null,"첨단로 사거리":"09:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"09:15","사무2동":"09:17","평택캠프":"09:22","서측모듈샵장":null,"첨단로 사거리":"09:30"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"09:30","사무2동":"09:32","평택캠프":"09:37","서측모듈샵장":null,"첨단로 사거리":"09:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"09:45","사무2동":"09:47","평택캠프":"09:52","서측모듈샵장":null,"첨단로 사거리":"10:00"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"10:00","사무2동":"10:02","평택캠프":"10:07","서측모듈샵장":null,"첨단로 사거리":"10:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"10:15","사무2동":"10:17","평택캠프":"10:22","서측모듈샵장":null,"첨단로 사거리":"10:30"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"10:30","사무2동":"10:32","평택캠프":"10:37","서측모듈샵장":null,"첨단로 사거리":"10:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"10:45","사무2동":"10:47","평택캠프":"10:52","서측모듈샵장":null,"첨단로 사거리":"11:00"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"11:00","사무2동":"11:02","평택캠프":"11:07","서측모듈샵장":null,"첨단로 사거리":"11:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"11:15","사무2동":"11:17","평택캠프":"11:22","서측모듈샵장":null,"첨단로 사거리":"11:30"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"11:30","사무2동":"11:32","평택캠프":"11:37","서측모듈샵장":null,"첨단로 사거리":"11:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"11:45","사무2동":"11:47","평택캠프":"11:52","서측모듈샵장":null,"첨단로 사거리":"12:00"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"12:00","사무2동":"12:02","평택캠프":"12:07","서측모듈샵장":null,"첨단로 사거리":"12:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"12:15","사무2동":"12:17","평택캠프":"12:22","서측모듈샵장":null,"첨단로 사거리":"12:30"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"12:30","사무2동":"12:32","평택캠프":"12:37","서측모듈샵장":null,"첨단로 사거리":"12:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"12:45","사무2동":"12:47","평택캠프":"12:52","서측모듈샵장":null,"첨단로 사거리":"13:00"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"13:00","사무2동":"13:02","평택캠프":"13:07","서측모듈샵장":null,"첨단로 사거리":"13:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"13:15","사무2동":"13:17","평택캠프":"13:22","서측모듈샵장":null,"첨단로 사거리":"13:30"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"13:30","사무2동":"13:32","평택캠프":"13:37","서측모듈샵장":null,"첨단로 사거리":"13:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"13:45","사무2동":"13:47","평택캠프":"13:52","서측모듈샵장":null,"첨단로 사거리":"14:00"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"14:00","사무2동":"14:02","평택캠프":"14:07","서측모듈샵장":null,"첨단로 사거리":"14:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"14:15","사무2동":"14:17","평택캠프":"14:22","서측모듈샵장":null,"첨단로 사거리":"14:30"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"14:30","사무2동":"14:32","평택캠프":"14:37","서측모듈샵장":null,"첨단로 사거리":"14:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"14:45","사무2동":"14:47","평택캠프":"14:52","서측모듈샵장":null,"첨단로 사거리":"15:00"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"15:00","사무2동":"15:02","평택캠프":"15:07","서측모듈샵장":null,"첨단로 사거리":"15:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"15:15","사무2동":"15:17","평택캠프":"15:22","서측모듈샵장":null,"첨단로 사거리":"15:30"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"15:30","사무2동":"15:32","평택캠프":"15:37","서측모듈샵장":null,"첨단로 사거리":"15:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"15:45","사무2동":"15:47","평택캠프":"15:52","서측모듈샵장":null,"첨단로 사거리":"16:00"}}]},{"id":"r08","name":"단지 순환셔틀 - 2","company":"물산","direction":"순환","stops":["1캠프","전자정문동","평택캠프 소화전","서측모듈샵장","첨단로 사거리","1캠프"],"schedules":[{"condition":"월요일~토요일 운행","times":{"1캠프":"16:05","전자정문동":"16:08","평택캠프 소화전":"16:13","서측모듈샵장":null,"첨단로 사거리":"16:20"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"16:15","전자정문동":"16:18","평택캠프 소화전":"16:23","서측모듈샵장":null,"첨단로 사거리":"16:30"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"16:30","전자정문동":"16:33","평택캠프 소화전":"16:38","서측모듈샵장":null,"첨단로 사거리":"16:45"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"16:45","전자정문동":"16:48","평택캠프 소화전":"16:53","서측모듈샵장":null,"첨단로 사거리":"17:00"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"17:00","전자정문동":"17:03","평택캠프 소화전":"17:08","서측모듈샵장":null,"첨단로 사거리":"17:15"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"17:15","전자정문동":"17:18","평택캠프 소화전":"17:23","서측모듈샵장":null,"첨단로 사거리":"17:30"}},{"condition":"월요일~토요일 운행","times":{"1캠프":"17:30","전자정문동":"17:33","평택캠프 소화전":"17:38","서측모듈샵장":null,"첨단로 사거리":"17:45"}},{"condition":"토요일 / 주중 공휴일 미운행","times":{"1캠프":"17:45","전자정문동":"17:48","평택캠프 소화전":"17:53","서측모듈샵장":null,"첨단로 사거리":"18:00"}},{"condition":"토요일 / 주중 공휴일 미운행","times":{"1캠프":"18:05","전자정문동":"18:08","평택캠프 소화전":"18:13","서측모듈샵장":null,"첨단로 사거리":"18:20"}},{"condition":"토요일 / 주중 공휴일 미운행","times":{"1캠프":"18:30","전자정문동":"18:33","평택캠프 소화전":"18:38","서측모듈샵장":null,"첨단로 사거리":"18:45"}},{"condition":"토요일 / 주중 공휴일 미운행","times":{"1캠프":"19:05","전자정문동":"19:08","평택캠프 소화전":"19:13","서측모듈샵장":null,"첨단로 사거리":"19:20"}},{"condition":"토요일 / 주중 공휴일 미운행","times":{"1캠프":"19:30","전자정문동":"19:33","평택캠프 소화전":"19:38","서측모듈샵장":null,"첨단로 사거리":"19:45"}},{"condition":"토요일 / 주중 공휴일 미운행","times":{"1캠프":"20:00","전자정문동":"20:03","평택캠프 소화전":"20:08","서측모듈샵장":null,"첨단로 사거리":"20:15"}}]},{"id":"r09","name":"직원 출근 셔틀 1","company":"E&A","direction":"출근","stops":["아이파크","헤리움","LH17"],"schedules":[{"condition":"월요일~금요일 운행","times":{"아이파크":"03:30","헤리움":"03:40","LH17":"03:47"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"03:50","헤리움":"04:00","LH17":"04:07"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"03:55","헤리움":"04:05","LH17":"04:12"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"04:00","헤리움":"04:10","LH17":"04:17"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"04:05","헤리움":"04:15","LH17":"04:22"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"04:10","헤리움":"04:20","LH17":"04:27"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"04:20","헤리움":"04:30","LH17":"04:37"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"04:50","헤리움":"05:00","LH17":"05:07"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:05","헤리움":"05:15","LH17":"05:22"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:10","헤리움":"05:20","LH17":"05:27"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:20","헤리움":"05:30","LH17":"05:37"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:25","헤리움":"05:35","LH17":"05:42"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:30","헤리움":"05:40","LH17":"05:47"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:35","헤리움":"05:45","LH17":"05:52"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:37","헤리움":"05:47","LH17":"05:54"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:40","헤리움":"05:50","LH17":"05:57"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"05:43","헤리움":"05:53","LH17":"06:00"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:45","헤리움":"05:55","LH17":"06:02"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:47","헤리움":"05:57","LH17":"06:04"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:50","헤리움":"06:00","LH17":"06:07"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:52","헤리움":"06:02","LH17":"06:09"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:55","헤리움":"06:05","LH17":"06:12"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"05:57","헤리움":"06:07","LH17":"06:14"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:00","헤리움":"06:10","LH17":"06:17"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:02","헤리움":"06:12","LH17":"06:19"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:05","헤리움":"06:15","LH17":"06:22"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:07","헤리움":"06:17","LH17":"06:24"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:10","헤리움":"06:20","LH17":"06:27"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:13","헤리움":"06:23","LH17":"06:30"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:15","헤리움":"06:25","LH17":"06:32"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:20","헤리움":"06:30","LH17":"06:37"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"06:23","헤리움":"06:35","LH17":"06:42"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:25","헤리움":"06:35","LH17":"06:42"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:27","헤리움":"06:37","LH17":"06:44"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:30","헤리움":"06:40","LH17":"06:47"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:32","헤리움":"06:42","LH17":"06:49"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:35","헤리움":"06:45","LH17":"06:52"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:40","헤리움":"06:50","LH17":"06:57"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"06:41","헤리움":"06:51","LH17":"06:58"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"07:00","헤리움":"07:10","LH17":"07:17"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"07:30","헤리움":"07:40","LH17":"07:47"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"08:20","헤리움":"08:30","LH17":"08:37"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"09:00","헤리움":"09:10","LH17":"09:17"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"10:30","헤리움":"10:40","LH17":"10:47"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"12:30","헤리움":"12:40","LH17":"12:47"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"13:30","헤리움":"13:40","LH17":"13:47"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"14:00","헤리움":"14:10","LH17":"14:17"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"15:50","헤리움":"16:00","LH17":"16:07"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"17:30","헤리움":"17:40","LH17":"17:47"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"18:00","헤리움":"18:10","LH17":"18:17"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"18:30","헤리움":"18:40","LH17":"18:47"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"19:30","헤리움":"19:40","LH17":"19:47"}},{"condition":"월요일~토요일 운행","times":{"아이파크":"20:30","헤리움":"20:40","LH17":"20:47"}},{"condition":"토요일 운행","times":{"아이파크":"04:00","헤리움":"04:10","LH17":"04:17"}},{"condition":"토요일 운행","times":{"아이파크":"04:10","헤리움":"04:20","LH17":"04:27"}},{"condition":"토요일 운행","times":{"아이파크":"05:05","헤리움":"05:15","LH17":"05:22"}},{"condition":"토요일 운행","times":{"아이파크":"05:10","헤리움":"05:20","LH17":"05:27"}},{"condition":"토요일 운행","times":{"아이파크":"05:20","헤리움":"05:30","LH17":"05:37"}},{"condition":"토요일 운행","times":{"아이파크":"05:25","헤리움":"05:35","LH17":"05:42"}},{"condition":"토요일 운행","times":{"아이파크":"05:30","헤리움":"05:40","LH17":"05:47"}},{"condition":"토요일 운행","times":{"아이파크":"05:35","헤리움":"05:45","LH17":"05:52"}},{"condition":"토요일 운행","times":{"아이파크":"05:40","헤리움":"05:50","LH17":"05:57"}},{"condition":"토요일 운행","times":{"아이파크":"05:45","헤리움":"05:55","LH17":"06:02"}},{"condition":"토요일 운행","times":{"아이파크":"05:50","헤리움":"06:00","LH17":"06:07"}},{"condition":"토요일 운행","times":{"아이파크":"05:55","헤리움":"06:05","LH17":"06:12"}},{"condition":"토요일 운행","times":{"아이파크":"06:00","헤리움":"06:10","LH17":"06:17"}},{"condition":"토요일 운행","times":{"아이파크":"06:05","헤리움":"06:15","LH17":"06:22"}},{"condition":"토요일 운행","times":{"아이파크":"06:10","헤리움":"06:20","LH17":"06:27"}},{"condition":"토요일 운행","times":{"아이파크":"06:15","헤리움":"06:25","LH17":"06:32"}},{"condition":"토요일 운행","times":{"아이파크":"06:20","헤리움":"06:30","LH17":"06:37"}},{"condition":"토요일 운행","times":{"아이파크":"06:25","헤리움":"06:35","LH17":"06:42"}},{"condition":"토요일 운행","times":{"아이파크":"06:35","헤리움":"06:45","LH17":"06:52"}},{"condition":"토요일 운행","times":{"아이파크":"08:20","헤리움":"08:30","LH17":"08:37"}},{"condition":"토요일 운행","times":{"아이파크":"10:20","헤리움":"10:30","LH17":"10:37"}},{"condition":"토요일 운행","times":{"아이파크":"12:20","헤리움":"12:30","LH17":"12:37"}},{"condition":"토요일 운행","times":{"아이파크":"13:30","헤리움":"13:40","LH17":"13:47"}},{"condition":"토요일 운행","times":{"아이파크":"14:00","헤리움":"14:10","LH17":"14:17"}},{"condition":"토요일 운행","times":{"아이파크":"15:00","헤리움":"15:10","LH17":"15:17"}},{"condition":"토요일 운행","times":{"아이파크":"17:00","헤리움":"17:10","LH17":"17:17"}}]},{"id":"r10","name":"직원 출근 셔틀 2","company":"E&A","direction":"출근","stops":["지제역","LH17","평택2캠프"],"schedules":[{"condition":"월요일~금요일 운행","times":{"지제역":"06:10","LH17":"06:20","평택2캠프":"06:25"}},{"condition":"월요일~금요일 운행","times":{"지제역":"06:30","LH17":"06:40","평택2캠프":"06:45"}},{"condition":"월요일~금요일 운행","times":{"지제역":"07:15","LH17":"07:25","평택2캠프":"07:30"}}]},{"id":"r11","name":"직원 퇴근 셔틀 1","company":"E&A","direction":"퇴근","stops":["LH17","헤리움","평택2캠프","아이파크"],"schedules":[{"condition":"화요일~금요일 운행","times":{"LH17":"00:10","헤리움":"00:15","평택2캠프":"00:20","아이파크":"00:30"}},{"condition":"화요일~금요일 운행","times":{"LH17":"04:50","헤리움":"04:55","평택2캠프":"05:00","아이파크":"05:10"}},{"condition":"화요일~금요일 운행","times":{"LH17":"05:30","헤리움":"05:35","평택2캠프":"05:40","아이파크":"05:50"}},{"condition":"화요일~금요일 운행","times":{"LH17":"07:30","헤리움":"07:35","평택2캠프":"07:40","아이파크":"07:50"}},{"condition":"화요일~금요일 운행","times":{"LH17":"08:00","헤리움":"08:05","평택2캠프":"08:10","아이파크":"08:20"}},{"condition":"월요일~금요일 운행","times":{"LH17":"14:10","헤리움":"14:15","평택2캠프":"14:20","아이파크":"14:30"}},{"condition":"월요일~금요일 운행","times":{"LH17":"14:30","헤리움":"14:35","평택2캠프":"14:40","아이파크":"14:50"}},{"condition":"월요일~금요일 운행","times":{"LH17":"15:00","헤리움":"15:05","평택2캠프":"15:10","아이파크":"15:20"}},{"condition":"월요일~금요일 운행","times":{"LH17":"15:20","헤리움":"15:25","평택2캠프":"15:30","아이파크":"15:40"}},{"condition":"월요일~금요일 운행","times":{"LH17":"16:10","헤리움":"16:15","평택2캠프":"16:20","아이파크":"16:30"}},{"condition":"월요일~금요일 운행","times":{"LH17":"16:15","헤리움":"16:20","평택2캠프":"16:25","아이파크":"16:35"}},{"condition":"월요일~금요일 운행","times":{"LH17":"16:35","헤리움":"16:40","평택2캠프":"16:45","아이파크":"16:55"}},{"condition":"월요일~금요일 운행","times":{"LH17":"16:40","헤리움":"16:45","평택2캠프":"16:50","아이파크":"17:00"}},{"condition":"월요일~금요일 운행","times":{"LH17":"16:45","헤리움":"16:50","평택2캠프":"16:55","아이파크":"17:05"}},{"condition":"월요일~금요일 운행","times":{"LH17":"17:00","헤리움":"17:05","평택2캠프":"17:10","아이파크":"17:20"}},{"condition":"월요일~금요일 운행","times":{"LH17":"17:05","헤리움":"17:10","평택2캠프":"17:15","아이파크":"17:25"}},{"condition":"월요일~금요일 운행","times":{"LH17":"17:10","헤리움":"17:15","평택2캠프":"17:20","아이파크":"17:30"}},{"condition":"월요일~금요일 운행","times":{"LH17":"17:20","헤리움":"17:25","평택2캠프":"17:30","아이파크":"17:40"}},{"condition":"월요일~금요일 운행","times":{"LH17":"17:25","헤리움":"17:30","평택2캠프":"17:35","아이파크":"17:45"}},{"condition":"월요일~금요일 운행","times":{"LH17":"17:40","헤리움":"17:45","평택2캠프":"17:50","아이파크":"18:00"}},{"condition":"월요일~금요일 운행","times":{"LH17":"17:50","헤리움":"17:55","평택2캠프":"18:00","아이파크":"18:10"}},{"condition":"월요일~금요일 운행","times":{"LH17":"18:05","헤리움":"18:10","평택2캠프":"18:15","아이파크":"18:25"}},{"condition":"월요일~금요일 운행","times":{"LH17":"18:10","헤리움":"18:15","평택2캠프":"18:20","아이파크":"18:30"}},{"condition":"월요일~금요일 운행","times":{"LH17":"18:20","헤리움":"18:25","평택2캠프":"18:30","아이파크":"18:40"}},{"condition":"월요일~금요일 운행","times":{"LH17":"18:30","헤리움":"18:35","평택2캠프":"18:40","아이파크":"18:50"}},{"condition":"월요일~금요일 운행","times":{"LH17":"18:45","헤리움":"18:50","평택2캠프":"18:55","아이파크":"19:05"}},{"condition":"월요일~금요일 운행","times":{"LH17":"19:05","헤리움":"19:10","평택2캠프":"19:15","아이파크":"19:25"}},{"condition":"월요일~금요일 운행","times":{"LH17":"19:10","헤리움":"19:15","평택2캠프":"19:20","아이파크":"19:30"}},{"condition":"월요일~금요일 운행","times":{"LH17":"19:25","헤리움":"19:30","평택2캠프":"19:35","아이파크":"19:45"}},{"condition":"월요일~금요일 운행","times":{"LH17":"19:40","헤리움":"19:45","평택2캠프":"19:50","아이파크":"20:00"}},{"condition":"월요일~금요일 운행","times":{"LH17":"19:55","헤리움":"20:00","평택2캠프":"20:05","아이파크":"20:15"}},{"condition":"월요일~금요일 운행","times":{"LH17":"20:10","헤리움":"20:15","평택2캠프":"20:20","아이파크":"20:30"}},{"condition":"월요일~금요일 운행","times":{"LH17":"20:30","헤리움":"20:35","평택2캠프":"20:40","아이파크":"20:50"}},{"condition":"월요일~금요일 운행","times":{"LH17":"20:50","헤리움":"20:55","평택2캠프":"21:00","아이파크":"21:10"}},{"condition":"월요일~금요일 운행","times":{"LH17":"21:10","헤리움":"21:15","평택2캠프":"21:20","아이파크":"21:30"}},{"condition":"월요일~금요일 운행","times":{"LH17":"21:40","헤리움":"21:45","평택2캠프":"21:50","아이파크":"22:00"}},{"condition":"월요일~금요일 운행","times":{"LH17":"22:10","헤리움":"22:15","평택2캠프":"22:20","아이파크":"22:30"}},{"condition":"월요일~금요일 운행","times":{"LH17":"22:40","헤리움":"22:45","평택2캠프":"22:50","아이파크":"23:00"}},{"condition":"월요일~금요일 운행","times":{"LH17":"23:10","헤리움":"23:15","평택2캠프":"23:20","아이파크":"23:30"}},{"condition":"토요일 운행","times":{"LH17":"00:10","헤리움":"00:15","평택2캠프":"00:20","아이파크":"00:30"}},{"condition":"토요일 운행","times":{"LH17":"05:30","헤리움":"05:35","평택2캠프":"05:40","아이파크":"05:50"}},{"condition":"토요일 운행","times":{"LH17":"07:30","헤리움":"07:35","평택2캠프":"07:40","아이파크":"07:50"}},{"condition":"토요일 운행","times":{"LH17":"11:10","헤리움":"11:15","평택2캠프":"11:20","아이파크":"11:30"}},{"condition":"토요일 운행","times":{"LH17":"11:30","헤리움":"11:35","평택2캠프":"11:40","아이파크":"11:50"}},{"condition":"토요일 운행","times":{"LH17":"14:30","헤리움":"14:35","평택2캠프":"14:40","아이파크":"14:50"}},{"condition":"토요일 운행","times":{"LH17":"15:00","헤리움":"15:05","평택2캠프":"15:10","아이파크":"15:20"}},{"condition":"토요일 운행","times":{"LH17":"16:10","헤리움":"16:15","평택2캠프":"16:20","아이파크":"16:30"}},{"condition":"토요일 운행","times":{"LH17":"16:15","헤리움":"16:20","평택2캠프":"16:25","아이파크":"16:35"}},{"condition":"토요일 운행","times":{"LH17":"16:20","헤리움":"16:25","평택2캠프":"16:30","아이파크":"16:40"}},{"condition":"토요일 운행","times":{"LH17":"16:30","헤리움":"16:35","평택2캠프":"16:40","아이파크":"16:50"}},{"condition":"토요일 운행","times":{"LH17":"16:40","헤리움":"16:45","평택2캠프":"16:50","아이파크":"17:00"}},{"condition":"토요일 운행","times":{"LH17":"16:55","헤리움":"17:00","평택2캠프":"17:05","아이파크":"17:15"}},{"condition":"토요일 운행","times":{"LH17":"17:10","헤리움":"17:15","평택2캠프":"17:20","아이파크":"17:30"}},{"condition":"토요일 운행","times":{"LH17":"17:30","헤리움":"17:35","평택2캠프":"17:40","아이파크":"17:50"}},{"condition":"토요일 운행","times":{"LH17":"18:20","헤리움":"18:25","평택2캠프":"18:30","아이파크":"18:40"}},{"condition":"토요일 운행","times":{"LH17":"19:15","헤리움":"19:20","평택2캠프":"19:25","아이파크":"19:35"}},{"condition":"일요일 운행","times":{"LH17":"05:20","헤리움":"05:25","평택2캠프":"05:30","아이파크":"05:40"}}]},{"id":"r12","name":"직원 퇴근 셔틀 2","company":"E&A","direction":"퇴근","stops":["LH17","평택2캠프","지제역"],"schedules":[{"condition":"월요일~금요일 운행","times":{"LH17":"16:10","평택2캠프":"16:15","지제역":"16:30"}},{"condition":"월요일~토요일 운행","times":{"LH17":"16:10","평택2캠프":"16:15","지제역":"16:30"}},{"condition":"월요일~토요일 운행","times":{"LH17":"16:30","평택2캠프":"16:35","지제역":"16:50"}},{"condition":"월요일~금요일 운행","times":{"LH17":"16:40","평택2캠프":null,"지제역":"17:00"}},{"condition":"월요일~금요일 운행","times":{"LH17":null,"평택2캠프":"16:40","지제역":"17:00"}},{"condition":"월요일~금요일 운행","times":{"LH17":"17:20","평택2캠프":"17:25","지제역":"17:40"}},{"condition":"토요일 운행","times":{"LH17":"11:40","평택2캠프":"11:45","지제역":"12:00"}},{"condition":"토요일 운행","times":{"LH17":"15:50","평택2캠프":"15:55","지제역":"16:10"}},{"condition":"토요일 운행","times":{"LH17":"16:40","평택2캠프":"16:45","지제역":"17:00"}}]},{"id":"r13","name":"가이아프레지던스 출근 셔틀","company":"E&A","direction":"출근","stops":["신장육교사거리","풍경채","대광로제비앙","LH17","평택2캠프"],"schedules":[{"condition":"월요일~토요일 운행","times":{"신장육교사거리":"05:10","풍경채":"05:28","대광로제비앙":"05:30","LH17":"05:35","평택2캠프":"05:40"}},{"condition":"월요일~토요일 운행","times":{"신장육교사거리":"05:40","풍경채":"05:58","대광로제비앙":"06:00","LH17":"06:05","평택2캠프":"06:10"}},{"condition":"월요일~토요일 운행","times":{"신장육교사거리":"06:10","풍경채":"06:28","대광로제비앙":"06:30","LH17":"06:35","평택2캠프":"06:40"}}]},{"id":"r14","name":"가이아프레지던스 퇴근 셔틀","company":"E&A","direction":"퇴근","stops":["평택2캠프","방가삼대 앞 차로","호반써밋에듀파크","신장육교사거리"],"schedules":[{"condition":"월요일~토요일 운행","times":{"평택2캠프":"16:15","방가삼대 앞 차로":"16:20","호반써밋에듀파크":"16:25","신장육교사거리":"16:50"}},{"condition":"월요일~토요일 운행","times":{"평택2캠프":"16:45","방가삼대 앞 차로":"16:50","호반써밋에듀파크":"16:55","신장육교사거리":"17:20"}},{"condition":"월요일~토요일 운행","times":{"평택2캠프":"17:15","방가삼대 앞 차로":"17:20","호반써밋에듀파크":"17:25","신장육교사거리":"17:50"}}]},{"id":"r15","name":"동삭, 세교동 출근 셔틀","company":"E&A","direction":"출근","stops":["반도유보라가내초등학교","이곡마을 6단지","센트럴자이 1단지","동삭동 삼익사이버아파트","칠괴교차로","LH17","평택2캠프"],"schedules":[{"condition":"월요일~토요일 운행","times":{"반도유보라가내초등학교":"05:10","이곡마을 6단지":"05:12","센트럴자이 1단지":"05:15","동삭동 삼익사이버아파트":"05:17","칠괴교차로":"05:20","LH17":"05:35","평택2캠프":"05:40"}},{"condition":"월요일~토요일 운행","times":{"반도유보라가내초등학교":"05:40","이곡마을 6단지":"05:42","센트럴자이 1단지":"05:45","동삭동 삼익사이버아파트":"05:47","칠괴교차로":"05:50","LH17":"06:05","평택2캠프":"06:10"}},{"condition":"월요일~토요일 운행","times":{"반도유보라가내초등학교":"06:10","이곡마을 6단지":"06:12","센트럴자이 1단지":"06:15","동삭동 삼익사이버아파트":"06:17","칠괴교차로":"06:20","LH17":"06:35","평택2캠프":"06:40"}}]},{"id":"r16","name":"동삭, 세교동 퇴근 셔틀","company":"E&A","direction":"퇴근","stops":["LH17","평택2캠프","칠괴교차로","동삭동 삼익사이버아파트","센트럴자이 1단지","반도유보라가내초등학교"],"schedules":[{"condition":"월요일~토요일 운행","times":{"LH17":"16:15","평택2캠프":"16:20","칠괴교차로":"16:30","동삭동 삼익사이버아파트":"16:35","센트럴자이 1단지":"16:40","반도유보라가내초등학교":"16:45"}},{"condition":"월요일~토요일 운행","times":{"LH17":"16:45","평택2캠프":"16:50","칠괴교차로":"17:00","동삭동 삼익사이버아파트":"17:05","센트럴자이 1단지":"17:10","반도유보라가내초등학교":"17:15"}},{"condition":"월요일~토요일 운행","times":{"LH17":"17:15","평택2캠프":"17:20","칠괴교차로":"17:30","동삭동 삼익사이버아파트":"17:35","센트럴자이 1단지":"17:40","반도유보라가내초등학교":"17:45"}}]},{"id":"r17","name":"중식셔틀","company":"물산","direction":"중식","stops":["1캠프","아우내순대국","라무진","1캠프"],"schedules":[{"condition":"월요일~금요일 운행","times":{"1캠프":"11:10","아우내순대국":"11:18","라무진":"11:22"}},{"condition":"월요일~금요일 운행","times":{"1캠프":"11:50","아우내순대국":"11:58","라무진":"12:02"}},{"condition":"월요일~금요일 운행","times":{"1캠프":"12:20","아우내순대국":"12:28","라무진":"12:32"}}]},{"id":"r18","name":"평택 2캠프 교육장 순환셔틀","company":"물산","direction":"교육장 순환","stops":["정수장","7번Gate","5번Gate","2번Gate","W1","LH17"],"schedules":[{"condition":"월요일~금요일 운행","times":{"정수장":null,"7번Gate":null,"5번Gate":null,"2번Gate":null,"W1":"05:30","LH17":"05:33"}},{"condition":"월요일~금요일 운행","times":{"정수장":null,"7번Gate":null,"5번Gate":null,"2번Gate":"05:30","W1":"05:35","LH17":"05:38"}},{"condition":"월요일~금요일 운행","times":{"정수장":null,"7번Gate":null,"5번Gate":"05:30","2번Gate":"05:36","W1":"05:41","LH17":"05:44"}},{"condition":"월요일~금요일 운행","times":{"정수장":null,"7번Gate":"05:30","5번Gate":"05:35","2번Gate":"05:41","W1":"05:46","LH17":"05:49"}},{"condition":"월요일~금요일 운행","times":{"정수장":"05:38","7번Gate":"05:45","5번Gate":"05:50","2번Gate":"05:56","W1":"06:01","LH17":"06:04"}},{"condition":"월요일~금요일 운행","times":{"정수장":"05:46","7번Gate":"05:53","5번Gate":"05:58","2번Gate":"06:04","W1":"06:09","LH17":"06:12"}},{"condition":"월요일~금요일 운행","times":{"정수장":"05:54","7번Gate":"06:01","5번Gate":"06:06","2번Gate":"06:12","W1":"06:17","LH17":"06:20"}},{"condition":"월요일~금요일 운행","times":{"정수장":"06:02","7번Gate":"06:09","5번Gate":"06:14","2번Gate":"06:20","W1":"06:25","LH17":"06:28"}},{"condition":"월요일~금요일 운행","times":{"정수장":"06:10","7번Gate":"06:17","5번Gate":"06:22","2번Gate":"06:28","W1":"06:33","LH17":"06:36"}},{"condition":"월요일~금요일 운행","times":{"정수장":"06:18","7번Gate":"06:25","5번Gate":"06:30","2번Gate":"06:36","W1":"06:41","LH17":"06:44"}},{"condition":"월요일~금요일 운행","times":{"정수장":"06:26","7번Gate":"06:33","5번Gate":"06:38","2번Gate":"06:44","W1":"06:49","LH17":"06:52"}},{"condition":"월요일~금요일 운행","times":{"정수장":"06:34","7번Gate":"06:41","5번Gate":"06:46","2번Gate":"06:52","W1":"06:57","LH17":"07:00"}},{"condition":"월요일~금요일 운행","times":{"정수장":"06:42","7번Gate":"06:49","5번Gate":"06:54","2번Gate":"07:00","W1":"07:05","LH17":"07:08"}},{"condition":"월요일~금요일 운행","times":{"정수장":"06:50","7번Gate":"06:57","5번Gate":"07:02","2번Gate":"07:08","W1":"07:13","LH17":"07:16"}},{"condition":"월요일~금요일 운행","times":{"정수장":"07:00","7번Gate":"07:07","5번Gate":"07:12","2번Gate":"07:17","W1":"07:22","LH17":"07:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"07:20","7번Gate":"07:27","5번Gate":"07:32","2번Gate":"07:37","W1":"07:42","LH17":"07:45"}},{"condition":"월요일~금요일 운행","times":{"정수장":"07:40","7번Gate":"07:47","5번Gate":"07:52","2번Gate":"07:57","W1":"08:02","LH17":"08:05"}},{"condition":"월요일~금요일 운행","times":{"정수장":"08:00","7번Gate":"08:07","5번Gate":"08:12","2번Gate":"08:17","W1":"08:22","LH17":"08:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"08:20","7번Gate":"08:27","5번Gate":"08:32","2번Gate":"08:37","W1":"08:42","LH17":"08:45"}},{"condition":"월요일~금요일 운행","times":{"정수장":"08:40","7번Gate":"08:47","5번Gate":"08:52","2번Gate":"08:57","W1":"09:02","LH17":"09:05"}},{"condition":"월요일~금요일 운행","times":{"정수장":"09:00","7번Gate":"09:07","5번Gate":"09:12","2번Gate":"09:17","W1":"09:22","LH17":"09:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"09:20","7번Gate":"09:27","5번Gate":"09:32","2번Gate":"09:37","W1":"09:42","LH17":"09:45"}},{"condition":"월요일~금요일 운행","times":{"정수장":"09:40","7번Gate":"09:47","5번Gate":"09:52","2번Gate":"09:57","W1":"10:02","LH17":"10:05"}},{"condition":"월요일~금요일 운행","times":{"정수장":"10:00","7번Gate":"10:07","5번Gate":"10:12","2번Gate":"10:17","W1":"10:22","LH17":"10:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"10:20","7번Gate":"10:27","5번Gate":"10:32","2번Gate":"10:37","W1":"10:42","LH17":"10:45"}},{"condition":"월요일~금요일 운행","times":{"정수장":"10:40","7번Gate":"10:47","5번Gate":"10:52","2번Gate":"10:57","W1":"11:02","LH17":"11:05"}},{"condition":"월요일~금요일 운행","times":{"정수장":"11:00","7번Gate":"11:07","5번Gate":"11:12","2번Gate":"11:17","W1":"11:22","LH17":"11:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"11:20","7번Gate":"11:27","5번Gate":"11:32","2번Gate":"11:37","W1":"11:42","LH17":"11:45"}},{"condition":"월요일~금요일 운행","times":{"정수장":"11:40","7번Gate":"11:47","5번Gate":"11:52","2번Gate":"11:57","W1":"12:02","LH17":"12:05"}},{"condition":"월요일~금요일 운행","times":{"정수장":"12:00","7번Gate":"12:07","5번Gate":"12:12","2번Gate":"12:17","W1":"12:22","LH17":"12:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"12:20","7번Gate":"12:27","5번Gate":"12:32","2번Gate":"12:37","W1":"12:42","LH17":"12:45"}},{"condition":"월요일~금요일 운행","times":{"정수장":"12:40","7번Gate":"12:47","5번Gate":"12:52","2번Gate":"12:57","W1":"13:02","LH17":"13:05"}},{"condition":"월요일~금요일 운행","times":{"정수장":"13:00","7번Gate":"13:07","5번Gate":"13:12","2번Gate":"13:17","W1":"13:22","LH17":"13:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"13:20","7번Gate":"13:27","5번Gate":"13:32","2번Gate":"13:37","W1":"13:42","LH17":"13:45"}},{"condition":"월요일~금요일 운행","times":{"정수장":"13:40","7번Gate":"13:47","5번Gate":"13:52","2번Gate":"13:57","W1":"14:02","LH17":"14:05"}},{"condition":"월요일~금요일 운행","times":{"정수장":"14:00","7번Gate":"14:07","5번Gate":"14:12","2번Gate":"14:17","W1":"14:22","LH17":"14:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"14:20","7번Gate":"14:27","5번Gate":"14:32","2번Gate":"14:37","W1":"14:42","LH17":"14:45"}},{"condition":"월요일~금요일 운행","times":{"정수장":"14:40","7번Gate":"14:47","5번Gate":"14:52","2번Gate":"14:57","W1":"15:02","LH17":"15:05"}},{"condition":"월요일~금요일 운행","times":{"정수장":"15:00","7번Gate":"15:07","5번Gate":"15:12","2번Gate":"15:17","W1":"15:22","LH17":"15:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"15:20","7번Gate":"15:27","5번Gate":"15:32","2번Gate":"15:37","W1":"15:42","LH17":"15:45"}},{"condition":"월요일~금요일 운행","times":{"정수장":"15:40","7번Gate":"15:47","5번Gate":"15:52","2번Gate":"15:57","W1":"16:02","LH17":"16:05"}},{"condition":"월요일~금요일 운행","times":{"정수장":"16:00","7번Gate":"16:07","5번Gate":"16:12","2번Gate":"16:17","W1":"16:22","LH17":"16:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"16:20","7번Gate":"16:27","5번Gate":"16:32","2번Gate":"16:37","W1":"16:42","LH17":"16:45"}},{"condition":"월요일~금요일 운행","times":{"정수장":"16:40","7번Gate":"16:47","5번Gate":"16:52","2번Gate":"16:57","W1":"17:02","LH17":"17:05"}},{"condition":"월요일~금요일 운행","times":{"정수장":"17:00","7번Gate":"17:07","5번Gate":"17:12","2번Gate":"17:17","W1":"17:22","LH17":"17:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"17:20","7번Gate":"17:27","5번Gate":"17:32","2번Gate":"17:37","W1":"17:42","LH17":"17:45"}},{"condition":"월요일~금요일 운행","times":{"정수장":"17:40","7번Gate":"17:47","5번Gate":"17:52","2번Gate":"17:57","W1":"18:02","LH17":"18:05"}},{"condition":"월요일~금요일 운행","times":{"정수장":"18:00","7번Gate":"18:07","5번Gate":"18:12","2번Gate":"18:17","W1":"18:22","LH17":"18:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"18:20","7번Gate":"18:27","5번Gate":"18:32","2번Gate":"18:37","W1":"18:42","LH17":"18:45"}},{"condition":"월요일~금요일 운행","times":{"정수장":"18:40","7번Gate":"18:47","5번Gate":"18:52","2번Gate":"18:57","W1":"19:02","LH17":"19:05"}},{"condition":"월요일~금요일 운행","times":{"정수장":"19:00","7번Gate":"19:07","5번Gate":"19:12","2번Gate":"19:17","W1":"19:22","LH17":"19:25"}},{"condition":"월요일~금요일 운행","times":{"정수장":"19:20","7번Gate":"19:27","5번Gate":"19:32","2번Gate":"19:37","W1":"19:42","LH17":"19:45"}}]},{"id":"r19","name":"해솔타워 순환셔틀","company":"물산","direction":"순환","stops":["평택캠프","해솔타워"],"schedules":[{"condition":"월요일~금요일 운행","times":{"평택캠프":"07:30","해솔타워":"07:45"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"08:00","해솔타워":"08:15"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"08:30","해솔타워":"08:45"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"09:00","해솔타워":"09:15"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"09:30","해솔타워":"09:45"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"10:00","해솔타워":"10:15"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"10:30","해솔타워":"10:45"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"11:00","해솔타워":"11:15"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"11:30","해솔타워":"11:45"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"12:50","해솔타워":"13:15"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"13:30","해솔타워":"13:45"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"14:00","해솔타워":"14:15"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"14:30","해솔타워":"14:45"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"15:00","해솔타워":"15:15"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"15:30","해솔타워":"15:45"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"16:00","해솔타워":"16:15"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"16:30","해솔타워":"16:45"}},{"condition":"월요일~금요일 운행","times":{"평택캠프":"17:00","해솔타워":"17:15"}}]},{"id":"r20","name":"해솔타워 중식","company":"물산","direction":"중식","stops":["해솔타워","LH17","헤리움","오늘도막회","CU편의점","해솔타워"],"schedules":[{"condition":"월요일~금요일 운행","times":{"해솔타워":"11:30","LH17":"11:35","헤리움":"11:40","오늘도막회":"11:45","CU편의점":"11:50"}},{"condition":"월요일~금요일 운행","times":{"해솔타워":"11:40","LH17":"11:45","헤리움":"11:50","오늘도막회":"11:55","CU편의점":"12:00"}},{"condition":"월요일~금요일 운행","times":{"해솔타워":"12:05","LH17":"12:10","헤리움":"12:15","오늘도막회":"12:20","CU편의점":"12:25"}},{"condition":"월요일~금요일 운행","times":{"해솔타워":"12:20","LH17":"12:25","헤리움":"12:30","오늘도막회":"12:35","CU편의점":"12:40"}}]},{"id":"r21","name":"해솔타워 출근","company":"물산","direction":"출근","stops":["아이파크","헤리움","하이브","CU편의점","해솔타워"],"schedules":[{"condition":"월요일~금요일 운행","times":{"아이파크":"06:55","헤리움":"07:05","하이브":"07:10","CU편의점":"07:15","해솔타워":"07:20"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"07:10","헤리움":"07:20","하이브":"07:25","CU편의점":"07:30","해솔타워":"07:35"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"07:20","헤리움":"07:30","하이브":"07:35","CU편의점":"07:40","해솔타워":"07:45"}},{"condition":"월요일~금요일 운행","times":{"아이파크":"07:25","헤리움":"07:35","하이브":"07:40","CU편의점":"07:45","해솔타워":"07:50"}}]},{"id":"r22","name":"해솔타워 퇴근","company":"물산","direction":"퇴근","stops":["해솔타워","LH17","하이브","헤리움","아이파크"],"schedules":[{"condition":"월요일~금요일 운행","times":{"해솔타워":"17:00","LH17":"17:05","하이브":"17:10","헤리움":"17:15","아이파크":"17:25"}},{"condition":"월요일~금요일 운행","times":{"해솔타워":"17:10","LH17":"17:15","하이브":"17:20","헤리움":"17:25","아이파크":"17:35"}},{"condition":"월요일~금요일 운행","times":{"해솔타워":"17:45","LH17":"17:50","하이브":"17:55","헤리움":"18:00","아이파크":"18:10"}},{"condition":"월요일~금요일 운행","times":{"해솔타워":"17:50","LH17":"17:55","하이브":"18:00","헤리움":"18:05","아이파크":"18:15"}}]}];
+
+const K_META = 'bus_meta_v1';
+const K_FAVS = 'bus_favs_v1';
+const K_ORDER = 'bus_route_order_v1';
+const K_DELETED = 'bus_deleted_ids_v1';
+const K_ROUTE_PREFIX = 'bus_route_';
+
+let state = {
+  mode: 'view',
+  subtab: 'routes',
+  direction: '출근',
+  selectedStop: null,
+  usingNow: true,
+  holiday: false,
+  selectedRouteId: null,
+  condFilter: '전체',
+  meta: null,
+  routes: [],
+  favs: []
+};
+
+function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function readJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch { return fallback; }
+}
+
+function writeJSON(key, val) {
+  localStorage.setItem(key, JSON.stringify(val));
+}
+
+function loadAllData() {
+  state.meta = Object.assign({}, DEFAULT_META, readJSON(K_META, {}));
+  state.favs = readJSON(K_FAVS, []).filter(f => f && f.time);
+  const deleted = new Set(readJSON(K_DELETED, []));
+  const order = readJSON(K_ORDER, null);
+
+  const defaultMap = new Map(DEFAULT_ROUTES.map(r => [r.id, r]));
+  const ids = order ? [...order] : DEFAULT_ROUTES.map(r => r.id);
+
+  // Include any custom keys stored in localStorage
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(K_ROUTE_PREFIX)) {
+      const id = k.slice(K_ROUTE_PREFIX.length);
+      if (!ids.includes(id)) ids.push(id);
+    }
+  }
+  for (const r of DEFAULT_ROUTES) {
+    if (!ids.includes(r.id)) ids.push(r.id);
+  }
+
+  const routes = [];
+  for (const id of ids) {
+    if (deleted.has(id)) continue;
+    const saved = readJSON(K_ROUTE_PREFIX + id, null);
+    if (saved) routes.push(saved);
+    else if (defaultMap.has(id)) routes.push(clone(defaultMap.get(id)));
+  }
+  state.routes = routes;
+}
+
+function saveRoute(route) {
+  writeJSON(K_ROUTE_PREFIX + route.id, route);
+  const ids = state.routes.map(r => r.id);
+  if (!ids.includes(route.id)) {
+    state.routes.unshift(route);
+    writeJSON(K_ORDER, state.routes.map(r => r.id));
+  } else {
+    const i = state.routes.findIndex(r => r.id === route.id);
+    state.routes[i] = route;
+  }
+}
+
+function deleteRouteById(id) {
+  state.routes = state.routes.filter(r => r.id !== id);
+  localStorage.removeItem(K_ROUTE_PREFIX + id);
+  const deleted = new Set(readJSON(K_DELETED, []));
+  deleted.add(id);
+  writeJSON(K_DELETED, [...deleted]);
+  writeJSON(K_ORDER, state.routes.map(r => r.id));
+}
+
+function conditionApplies(cond, dow, isHoliday) {
+  const isSat = dow === 6;
+  const isWeekdayHoliday = isHoliday && !isSat;
+  switch (cond) {
+    case '월요일~금요일 운행': return dow >= 1 && dow <= 5 && !isHoliday;
+    case '월요일~토요일 운행': return dow >= 1 && dow <= 6 && !isWeekdayHoliday;
+    case '토요일 운행': return isSat;
+    case '일요일 운행': return dow === 0;
+    case '화요일~금요일 운행': return dow >= 2 && dow <= 5 && !isHoliday;
+    case '화요일~토요일 퇴근': return dow >= 2 && dow <= 6 && !isWeekdayHoliday;
+    case '토요일 / 공휴일 미운행': return !isSat && !isHoliday;
+    case '토요일 / 주중 공휴일 운행': return isSat || isWeekdayHoliday;
+    case '토요일 / 주중 공휴일 미운행': return !isSat && !isWeekdayHoliday;
+    default: return true;
+  }
+}
+
+function normalizeTime(str) {
+  if (!str) return null;
+  const s = String(str).trim();
+  if (!s || s === '-' || s === '미정차' || s === 'X' || s === 'x') return null;
+  const m = s.match(/^(\d{1,2})\s*[:.]\s*(\d{1,2})$/);
+  if (m) {
+    const hh = parseInt(m[1], 10);
+    const mm = parseInt(m[2], 10);
+    if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+      return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+    }
+  }
+  const m2 = s.match(/^(\d{2})(\d{2})$/);
+  if (m2) {
+    const hh = parseInt(m2[1], 10);
+    const mm = parseInt(m2[2], 10);
+    if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+      return m2[1] + ':' + m2[2];
+    }
+  }
+  return null;
+}
+
+function getTimeParams() {
+  const now = new Date();
+  const hVal = document.getElementById('time-hour').value;
+  const mVal = document.getElementById('time-min').value;
+  const h = hVal === '' ? now.getHours() : Math.min(23, Math.max(0, parseInt(hVal, 10) || 0));
+  const m = mVal === '' ? now.getMinutes() : Math.min(59, Math.max(0, parseInt(mVal, 10) || 0));
+  const dow = parseInt(document.getElementById('day-select').value, 10);
+  return { nowMin: h * 60 + m, dow: isNaN(dow) ? now.getDay() : dow, isHoliday: state.holiday };
+}
+
+function setCurrentTimeInputs() {
+  const now = new Date();
+  document.getElementById('time-hour').value = String(now.getHours()).padStart(2, '0');
+  document.getElementById('time-min').value = String(now.getMinutes()).padStart(2, '0');
+  document.getElementById('day-select').value = String(now.getDay());
+}
+
+function isFav(direction, stop, routeName, time) {
+  return state.favs.some(f => f.direction === direction && f.stop === stop && f.routeName === routeName && f.time === time);
+}
+
+function toggleFav(direction, stop, routeName, time) {
+  const idx = state.favs.findIndex(f => f.direction === direction && f.stop === stop && f.routeName === routeName && f.time === time);
+  if (idx >= 0) {
+    state.favs.splice(idx, 1);
+    showToast('즐겨찾기를 해제했어요');
+  } else {
+    state.favs.push({ direction, stop, routeName, time });
+    showToast('즐겨찾기에 추가했어요');
+  }
+  writeJSON(K_FAVS, state.favs);
+}
+
+function getStopsForDir(dir) {
+  const set = new Set();
+  for (const r of state.routes) {
+    if (r.direction !== dir) continue;
+    for (const s of r.stops) set.add(s);
+  }
+  return [...set];
+}
+
+function getUpcomingBuses(stop, dir, nowMin, dow, isHoliday) {
+  const out = [];
+  for (const r of state.routes) {
+    if (r.direction !== dir) continue;
+    if (!r.stops.includes(stop)) continue;
+    for (const sc of r.schedules) {
+      if (!conditionApplies(sc.condition, dow, isHoliday)) continue;
+      const t = sc.times ? sc.times[stop] : null;
+      if (!t) continue;
+      const [h, m] = t.split(':').map(Number);
+      let busMin = h * 60 + m;
+      if (h < 4 && nowMin >= 12 * 60) busMin += 1440;
+      if (busMin < nowMin) continue;
+      out.push({
+        time: t,
+        min: busMin,
+        diff: busMin - nowMin,
+        routeId: r.id,
+        routeName: r.name,
+        company: r.company,
+        condition: sc.condition,
+        stops: r.stops,
+        times: sc.times
+      });
+    }
+  }
+  out.sort((a, b) => a.min - b.min);
+  return out;
+}
+
+function renderHeaderMeta() {
+  document.getElementById('meta-line').textContent =
+    `물산 ${state.meta.mulsanDate} · E&A ${state.meta.enaDate} · 노선 ${state.routes.length}개`;
+  document.getElementById('notice-text').textContent = state.meta.notice || '공지 없음';
+  document.getElementById('notice-bar').classList.toggle('hidden', !state.meta.notice);
+}
+
+function renderDirTabs() {
+  const box = document.getElementById('dir-tabs');
+  box.innerHTML = '';
+  const all = [...DIRECTIONS, '즐겨찾기'];
+  for (const d of all) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip-btn' + (state.direction === d ? ' selected' : '');
+    b.textContent = d === '즐겨찾기' ? `즐겨찾기 ${state.favs.length ? '(' + state.favs.length + ')' : ''}` : d;
+    b.addEventListener('click', () => {
+      state.direction = d;
+      state.selectedStop = null;
+      renderView();
+    });
+    box.appendChild(b);
+  }
+}
+
+function renderView() {
+  renderHeaderMeta();
+  renderDirTabs();
+  const isFavTab = state.direction === '즐겨찾기';
+  document.getElementById('stops-card').classList.toggle('hidden', isFavTab);
+  document.getElementById('next-card').classList.toggle('hidden', isFavTab);
+  document.getElementById('upcoming-card').classList.toggle('hidden', isFavTab);
+  document.getElementById('fav-card').classList.toggle('hidden', !isFavTab);
+
+  if (isFavTab) {
+    renderFavorites();
+    return;
+  }
+
+  const stops = getStopsForDir(state.direction);
+  document.getElementById('stops-count').textContent = `${stops.length}곳`;
+  const grid = document.getElementById('stops-grid');
+  grid.innerHTML = '';
+  if (state.selectedStop && !stops.includes(state.selectedStop)) state.selectedStop = null;
+  for (const s of stops) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'stop-chip' + (state.selectedStop === s ? ' selected' : '');
+    b.textContent = s;
+    b.addEventListener('click', () => {
+      state.selectedStop = s;
+      renderView();
+    });
+    grid.appendChild(b);
+  }
+  renderResults();
+}
+
+function renderResults() {
+  const placeholder = document.getElementById('placeholder-msg');
+  const nextContent = document.getElementById('next-content');
+  const upCard = document.getElementById('upcoming-card');
+  const upList = document.getElementById('upcoming-list');
+
+  if (!state.selectedStop) {
+    placeholder.classList.remove('hidden');
+    placeholder.textContent = '정류장을 선택하면 가장 빠른 버스를 바로 보여드려요.';
+    nextContent.classList.add('hidden');
+    upCard.classList.add('hidden');
+    return;
+  }
+
+  const { nowMin, dow, isHoliday } = getTimeParams();
+  const buses = getUpcomingBuses(state.selectedStop, state.direction, nowMin, dow, isHoliday);
+  if (buses.length === 0) {
+    placeholder.classList.remove('hidden');
+    placeholder.textContent = `${state.selectedStop} 정류장에서 이 조건에 남은 버스가 없어요.`;
+    nextContent.classList.add('hidden');
+    upCard.classList.add('hidden');
+    return;
+  }
+
+  placeholder.classList.add('hidden');
+  nextContent.classList.remove('hidden');
+  const next = buses[0];
+  const faved = isFav(state.direction, state.selectedStop, next.routeName, next.time);
+  const diffBadge = next.diff === 0
+    ? '<span class="badge red">곧 출발</span>'
+    : next.diff <= 10
+      ? `<span class="badge amber">${next.diff}분 후</span>`
+      : `<span class="badge green">${next.diff}분 후</span>`;
+
+  const tlHtml = next.stops.map((st, idx) => {
+    const t = next.times[st];
+    const cls = st === state.selectedStop ? 'tl-item here' : 'tl-item';
+    return `${idx > 0 ? '<span class="tl-arrow">→</span>' : ''}<span class="${cls}">${st}${t ? ' ' + t : ''}</span>`;
+  }).join('');
+
+  nextContent.innerHTML = `
+    <div class="next-hero">
+      <div class="next-top">
+        <div>
+          <div class="badges" style="margin-bottom:6px;">
+            <span class="badge">${next.company}</span>
+            <span class="badge">${state.selectedStop}</span>
+            ${diffBadge}
+          </div>
+          <div>
+            <span class="big-time">${next.time}</span>
+            <span class="big-unit">출발</span>
+          </div>
+          <div class="quiet" style="margin-top:6px;">${next.routeName}</div>
+        </div>
+        <button class="fav-btn ${faved ? 'on' : ''}" id="next-fav-btn" type="button" aria-label="즐겨찾기">${faved ? '♥' : '♡'}</button>
+      </div>
+      <div class="timeline">${tlHtml}</div>
+    </div>
+  `;
+  document.getElementById('next-fav-btn').addEventListener('click', () => {
+    toggleFav(state.direction, state.selectedStop, next.routeName, next.time);
+    renderView();
+  });
+
+  const rest = buses.slice(1);
+  if (rest.length === 0) {
+    upCard.classList.add('hidden');
+  } else {
+    upCard.classList.remove('hidden');
+    document.getElementById('upcoming-count').textContent = `${rest.length}대`;
+    upList.innerHTML = '';
+    for (const bus of rest) {
+      const f = isFav(state.direction, state.selectedStop, bus.routeName, bus.time);
+      const row = document.createElement('div');
+      row.className = 'bus-row';
+      row.innerHTML = `
+        <div class="bus-row-main">
+          <div>
+            <span class="bus-row-time">${bus.time}</span>
+            <span class="quiet">${bus.diff}분 후 · ${bus.company}</span>
+          </div>
+          <div class="bus-row-sub">${bus.routeName}</div>
+        </div>
+        <button class="fav-btn ${f ? 'on' : ''}" type="button" aria-label="즐겨찾기">${f ? '♥' : '♡'}</button>
+      `;
+      row.querySelector('.fav-btn').addEventListener('click', () => {
+        toggleFav(state.direction, state.selectedStop, bus.routeName, bus.time);
+        renderView();
+      });
+      upList.appendChild(row);
+    }
+  }
+}
+
+function renderFavorites() {
+  const list = document.getElementById('fav-list');
+  const empty = document.getElementById('fav-empty');
+  document.getElementById('fav-count').textContent = `${state.favs.length}개`;
+  list.innerHTML = '';
+  if (state.favs.length === 0) {
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  const { nowMin } = getTimeParams();
+  for (const fav of state.favs) {
+    const [h, m] = fav.time.split(':').map(Number);
+    const rem = h * 60 + m - nowMin;
+    const status = rem > 0 ? `${rem}분 후` : rem >= -5 ? '곧 출발' : '지남';
+    const row = document.createElement('div');
+    row.className = 'bus-row';
+    row.innerHTML = `
+      <div class="bus-row-main">
+        <div>
+          <span class="bus-row-time">${fav.time}</span>
+          <span class="badge">${fav.direction}</span>
+          <span class="badge">${fav.stop}</span>
+          <span class="quiet">${status}</span>
+        </div>
+        <div class="bus-row-sub">${fav.routeName}</div>
+      </div>
+      <button class="fav-btn on" type="button" aria-label="즐겨찾기 해제">♥</button>
+    `;
+    row.querySelector('.fav-btn').addEventListener('click', () => {
+      toggleFav(fav.direction, fav.stop, fav.routeName, fav.time);
+      renderView();
+    });
+    list.appendChild(row);
+  }
+}
+
+/* ---------- EDIT MODE ---------- */
+function fillCondSelect(sel, includeAll) {
+  sel.innerHTML = '';
+  if (includeAll) {
+    const o = document.createElement('option');
+    o.value = '전체';
+    o.textContent = '전체 조건';
+    sel.appendChild(o);
+  }
+  for (const c of CONDITIONS) {
+    const o = document.createElement('option');
+    o.value = c;
+    o.textContent = c;
+    sel.appendChild(o);
+  }
+}
+
+function renderEditMode() {
+  document.getElementById('sub-routes').classList.toggle('hidden', state.subtab !== 'routes');
+  document.getElementById('sub-notice').classList.toggle('hidden', state.subtab !== 'notice');
+  document.getElementById('sub-backup').classList.toggle('hidden', state.subtab !== 'backup');
+  document.querySelectorAll('#edit-subtabs .chip-btn').forEach(b => {
+    b.classList.toggle('selected', b.dataset.sub === state.subtab);
+  });
+
+  if (state.subtab === 'routes') renderEditRouteList();
+  if (state.subtab === 'notice') {
+    document.getElementById('meta-mulsan').value = state.meta.mulsanDate || '';
+    document.getElementById('meta-ena').value = state.meta.enaDate || '';
+    document.getElementById('meta-notice').value = state.meta.notice || '';
+  }
+  if (state.subtab === 'backup') prepareExportLink();
+}
+
+function renderEditRouteList() {
+  const q = document.getElementById('route-search').value.trim().toLowerCase();
+  const list = document.getElementById('edit-route-list');
+  const filtered = state.routes.filter(r => {
+    if (!q) return true;
+    return r.name.toLowerCase().includes(q)
+      || r.company.toLowerCase().includes(q)
+      || r.direction.toLowerCase().includes(q)
+      || r.stops.some(s => s.toLowerCase().includes(q));
+  });
+  document.getElementById('edit-route-count').textContent = `(${filtered.length})`;
+  list.innerHTML = '';
+  for (const r of filtered) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'route-item' + (state.selectedRouteId === r.id ? ' active' : '');
+    btn.innerHTML = `
+      <div style="min-width:0; flex:1;">
+        <div style="font-weight:700; font-size:13px;">${r.name}</div>
+        <div class="quiet">${r.company} · ${r.direction} · 정류장 ${r.stops.length} · 회차 ${r.schedules.length}</div>
+      </div>
+      <span class="quiet">수정</span>
+    `;
+    btn.addEventListener('click', () => {
+      state.selectedRouteId = r.id;
+      state.condFilter = '전체';
+      document.getElementById('del-route-confirm').classList.add('hidden');
+      document.getElementById('bulk-box').classList.add('hidden');
+      document.getElementById('new-sched-box').classList.add('hidden');
+      renderEditRouteList();
+      renderRouteEditor();
+    });
+    list.appendChild(btn);
+  }
+  renderRouteEditor();
+}
+
+function renderRouteEditor() {
+  const empty = document.getElementById('route-editor-empty');
+  const body = document.getElementById('route-editor-body');
+  const route = state.routes.find(r => r.id === state.selectedRouteId);
+  if (!route) {
+    empty.classList.remove('hidden');
+    body.classList.add('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  body.classList.remove('hidden');
+  document.getElementById('ed-name').value = route.name;
+  document.getElementById('ed-company').value = ['물산', 'E&A', '공통', '기타'].includes(route.company) ? route.company : '기타';
+  document.getElementById('ed-direction').value = DIRECTIONS.includes(route.direction) ? route.direction : '출근';
+  document.getElementById('ed-stops').value = route.stops.join(', ');
+  document.getElementById('bulk-stop-order').textContent = '정류장 순서: ' + route.stops.join(' → ');
+
+  const filterSel = document.getElementById('ed-cond-filter');
+  fillCondSelect(filterSel, true);
+  filterSel.value = state.condFilter;
+
+  const list = document.getElementById('ed-sched-list');
+  list.innerHTML = '';
+  const visible = route.schedules
+    .map((sc, idx) => ({ sc, idx }))
+    .filter(({ sc }) => state.condFilter === '전체' || sc.condition === state.condFilter);
+  document.getElementById('ed-sched-count').textContent = `(${visible.length}/${route.schedules.length}회차)`;
+
+  if (visible.length === 0) {
+    list.innerHTML = '<div class="empty">등록된 회차가 없어요. 위 "+ 회차 추가" 또는 "엑셀 복붙 추가"를 눌러 보세요.</div>';
+    return;
+  }
+
+  for (const { sc, idx } of visible) {
+    const card = document.createElement('div');
+    card.className = 'sched-card';
+
+    const top = document.createElement('div');
+    top.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px;';
+    const condSel = document.createElement('select');
+    condSel.className = 'input';
+    condSel.style.cssText = 'min-height:36px; padding:4px 8px; font-size:12px; font-weight:600; flex:1;';
+    fillCondSelect(condSel, false);
+    if (!CONDITIONS.includes(sc.condition)) {
+      const extra = document.createElement('option');
+      extra.value = sc.condition;
+      extra.textContent = sc.condition;
+      condSel.appendChild(extra);
+    }
+    condSel.value = sc.condition;
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'chip-btn danger sm';
+    delBtn.textContent = '삭제';
+    top.appendChild(condSel);
+    top.appendChild(delBtn);
+    card.appendChild(top);
+
+    const grid = document.createElement('div');
+    grid.className = 'sched-times-grid';
+    const inputs = {};
+    for (const st of route.stops) {
+      const box = document.createElement('div');
+      box.className = 'stop-time-box';
+      const lbl = document.createElement('span');
+      lbl.textContent = st;
+      lbl.title = st;
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.placeholder = '--:--';
+      inp.value = sc.times && sc.times[st] ? sc.times[st] : '';
+      inputs[st] = inp;
+      box.appendChild(lbl);
+      box.appendChild(inp);
+      grid.appendChild(box);
+    }
+    card.appendChild(grid);
+
+    const saveRow = document.createElement('div');
+    saveRow.className = 'btn-row';
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'chip-btn primary sm';
+    saveBtn.textContent = '이 회차 저장';
+    saveRow.appendChild(saveBtn);
+    card.appendChild(saveRow);
+
+    saveBtn.addEventListener('click', () => {
+      const newTimes = {};
+      for (const st of route.stops) {
+        const raw = inputs[st].value.trim();
+        if (!raw) { newTimes[st] = null; continue; }
+        const norm = normalizeTime(raw);
+        if (!norm) {
+          showToast(`'${st}' 시간 형식이 맞지 않아요 (예: 07:30)`);
+          inputs[st].focus();
+          return;
+        }
+        newTimes[st] = norm;
+      }
+      route.schedules[idx] = { condition: condSel.value, times: newTimes };
+      saveRoute(route);
+      showToast('회차 시간을 저장했어요');
+      renderRouteEditor();
+    });
+
+    delBtn.addEventListener('click', () => {
+      route.schedules.splice(idx, 1);
+      saveRoute(route);
+      showToast('회차를 삭제했어요');
+      renderRouteEditor();
+    });
+
+    list.appendChild(card);
+  }
+}
+
+function prepareExportLink() {
+  const payload = JSON.stringify({ meta: state.meta, routes: state.routes }, null, 2);
+  const blob = new Blob([payload], { type: 'application/json' });
+  const a = document.getElementById('btn-export-json');
+  if (a.dataset.url) URL.revokeObjectURL(a.dataset.url);
+  const url = URL.createObjectURL(blob);
+  a.href = url;
+  a.dataset.url = url;
+}
+
+function applyImportedData(rawText) {
+  let parsed;
+  try { parsed = JSON.parse(rawText); } catch {
+    showToast('JSON 형식이 올바르지 않아요');
+    return;
+  }
+  const routes = Array.isArray(parsed) ? parsed : parsed.routes;
+  if (!Array.isArray(routes) || routes.length === 0) {
+    showToast('routes 배열을 찾지 못했어요');
+    return;
+  }
+  // Clear old route keys
+  const toRemove = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(K_ROUTE_PREFIX)) toRemove.push(k);
+  }
+  toRemove.forEach(k => localStorage.removeItem(k));
+  localStorage.removeItem(K_DELETED);
+
+  const normalized = routes.map((r, i) => ({
+    id: r.id || `imp${Date.now()}_${i}`,
+    name: String(r.name || '이름 없는 노선'),
+    company: String(r.company || '물산'),
+    direction: String(r.direction || '출근'),
+    stops: Array.isArray(r.stops) ? r.stops.map(String) : [],
+    schedules: Array.isArray(r.schedules) ? r.schedules : []
+  }));
+  normalized.forEach(r => writeJSON(K_ROUTE_PREFIX + r.id, r));
+  writeJSON(K_ORDER, normalized.map(r => r.id));
+  if (parsed.meta && typeof parsed.meta === 'object') {
+    state.meta = Object.assign({}, DEFAULT_META, parsed.meta);
+    writeJSON(K_META, state.meta);
+  }
+  loadAllData();
+  state.selectedRouteId = state.routes[0] ? state.routes[0].id : null;
+  renderHeaderMeta();
+  renderEditMode();
+  showToast(`노선 ${normalized.length}개를 불러왔어요`);
+}
+
+/* ---------- INIT ---------- */
+function init() {
+  loadAllData();
+  setCurrentTimeInputs();
+  fillCondSelect(document.getElementById('bulk-cond'), false);
+  fillCondSelect(document.getElementById('new-sched-cond'), false);
+  renderView();
+
+  // Mode switch
+  document.getElementById('mode-toggle').addEventListener('click', () => {
+    state.mode = state.mode === 'view' ? 'edit' : 'view';
+    const btn = document.getElementById('mode-toggle');
+    btn.classList.toggle('active', state.mode === 'edit');
+    btn.textContent = state.mode === 'edit' ? '시간표 보기' : '노선·시간 수정';
+    document.getElementById('view-mode').classList.toggle('hidden', state.mode !== 'view');
+    document.getElementById('edit-mode').classList.toggle('hidden', state.mode !== 'edit');
+    if (state.mode === 'edit') renderEditMode();
+    else renderView();
+  });
+
+  // View controls
+  document.getElementById('time-hour').addEventListener('input', () => { state.usingNow = false; renderView(); });
+  document.getElementById('time-min').addEventListener('input', () => { state.usingNow = false; renderView(); });
+  document.getElementById('day-select').addEventListener('change', renderView);
+  document.getElementById('btn-now').addEventListener('click', () => {
+    state.usingNow = true;
+    setCurrentTimeInputs();
+    renderView();
+    showToast('현재 시간으로 맞췄어요');
+  });
+  document.getElementById('btn-today').addEventListener('click', () => {
+    document.getElementById('day-select').value = String(new Date().getDay());
+    renderView();
+  });
+  document.getElementById('btn-holiday').addEventListener('click', (e) => {
+    state.holiday = !state.holiday;
+    e.currentTarget.classList.toggle('selected', state.holiday);
+    e.currentTarget.setAttribute('aria-pressed', String(state.holiday));
+    e.currentTarget.textContent = state.holiday ? '공휴일 켜짐' : '공휴일 꺼짐';
+    renderView();
+  });
+
+  // Edit subtabs
+  document.querySelectorAll('#edit-subtabs .chip-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      state.subtab = b.dataset.sub;
+      renderEditMode();
+    });
+  });
+
+  document.getElementById('route-search').addEventListener('input', renderEditRouteList);
+  document.getElementById('ed-cond-filter').addEventListener('change', (e) => {
+    state.condFilter = e.target.value;
+    renderRouteEditor();
+  });
+
+  // New route
+  document.getElementById('btn-new-route').addEventListener('click', () => {
+    const newRoute = {
+      id: 'c' + Date.now(),
+      name: '새 셔틀 노선',
+      company: '물산',
+      direction: '출근',
+      stops: ['출발지', '도착지'],
+      schedules: []
+    };
+    saveRoute(newRoute);
+    state.selectedRouteId = newRoute.id;
+    state.condFilter = '전체';
+    renderEditRouteList();
+    showToast('새 노선을 추가했어요. 이름과 정류장을 고쳐 주세요');
+  });
+
+  // Save route meta
+  document.getElementById('btn-save-route-meta').addEventListener('click', () => {
+    const route = state.routes.find(r => r.id === state.selectedRouteId);
+    if (!route) return;
+    const name = document.getElementById('ed-name').value.trim();
+    const stops = document.getElementById('ed-stops').value.split(',').map(s => s.trim()).filter(Boolean);
+    if (!name) { showToast('노선명을 입력해 주세요'); return; }
+    if (stops.length === 0) { showToast('정류장을 1개 이상 입력해 주세요'); return; }
+    route.name = name;
+    route.company = document.getElementById('ed-company').value;
+    route.direction = document.getElementById('ed-direction').value;
+    route.stops = stops;
+    for (const sc of route.schedules) {
+      const next = {};
+      for (const s of stops) next[s] = (sc.times && sc.times[s]) ? sc.times[s] : null;
+      sc.times = next;
+    }
+    saveRoute(route);
+    renderEditRouteList();
+    showToast('노선 기본 정보를 저장했어요');
+  });
+
+  // Delete route inline confirm
+  document.getElementById('btn-del-route').addEventListener('click', () => {
+    document.getElementById('del-route-confirm').classList.remove('hidden');
+  });
+  document.getElementById('btn-del-route-cancel').addEventListener('click', () => {
+    document.getElementById('del-route-confirm').classList.add('hidden');
+  });
+  document.getElementById('btn-del-route-yes').addEventListener('click', () => {
+    if (!state.selectedRouteId) return;
+    deleteRouteById(state.selectedRouteId);
+    state.selectedRouteId = null;
+    document.getElementById('del-route-confirm').classList.add('hidden');
+    renderEditRouteList();
+    showToast('노선을 삭제했어요');
+  });
+
+  // Add single schedule
+  document.getElementById('btn-add-sched').addEventListener('click', () => {
+    const route = state.routes.find(r => r.id === state.selectedRouteId);
+    if (!route) return;
+    const box = document.getElementById('new-sched-box');
+    const grid = document.getElementById('new-sched-times');
+    grid.innerHTML = '';
+    for (const st of route.stops) {
+      const div = document.createElement('div');
+      div.className = 'stop-time-box';
+      div.innerHTML = `<span title="${st}">${st}</span><input type="text" data-stop="${st}" placeholder="--:--">`;
+      grid.appendChild(div);
+    }
+    box.classList.remove('hidden');
+    document.getElementById('bulk-box').classList.add('hidden');
+  });
+  document.getElementById('btn-new-sched-cancel').addEventListener('click', () => {
+    document.getElementById('new-sched-box').classList.add('hidden');
+  });
+  document.getElementById('btn-new-sched-save').addEventListener('click', () => {
+    const route = state.routes.find(r => r.id === state.selectedRouteId);
+    if (!route) return;
+    const times = {};
+    let hasAny = false;
+    for (const inp of document.querySelectorAll('#new-sched-times input')) {
+      const st = inp.dataset.stop;
+      const raw = inp.value.trim();
+      if (!raw) { times[st] = null; continue; }
+      const norm = normalizeTime(raw);
+      if (!norm) { showToast(`'${st}' 시간 형식을 확인해 주세요`); inp.focus(); return; }
+      times[st] = norm;
+      hasAny = true;
+    }
+    if (!hasAny) { showToast('최소 1개 정류장 시간을 입력해 주세요'); return; }
+    route.schedules.unshift({ condition: document.getElementById('new-sched-cond').value, times });
+    saveRoute(route);
+    document.getElementById('new-sched-box').classList.add('hidden');
+    renderRouteEditor();
+    showToast('새 회차를 추가했어요');
+  });
+
+  // Bulk paste
+  document.getElementById('btn-toggle-bulk').addEventListener('click', () => {
+    document.getElementById('bulk-box').classList.toggle('hidden');
+    document.getElementById('new-sched-box').classList.add('hidden');
+  });
+  document.getElementById('btn-bulk-cancel').addEventListener('click', () => {
+    document.getElementById('bulk-box').classList.add('hidden');
+  });
+  document.getElementById('btn-bulk-apply').addEventListener('click', () => {
+    const route = state.routes.find(r => r.id === state.selectedRouteId);
+    if (!route) return;
+    const lines = document.getElementById('bulk-text').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (lines.length === 0) { showToast('붙여넣을 시간을 입력해 주세요'); return; }
+    const cond = document.getElementById('bulk-cond').value;
+    let added = 0;
+    for (const line of lines) {
+      const parts = line.includes('\t') ? line.split('\t') : line.split(',');
+      const times = {};
+      let ok = false;
+      route.stops.forEach((st, i) => {
+        const norm = normalizeTime(parts[i]);
+        times[st] = norm;
+        if (norm) ok = true;
+      });
+      if (ok) {
+        route.schedules.push({ condition: cond, times });
+        added++;
+      }
+    }
+    if (added === 0) { showToast('추가된 회차가 없어요. 형식(07:10, 07:15)을 확인해 주세요'); return; }
+    saveRoute(route);
+    document.getElementById('bulk-text').value = '';
+    document.getElementById('bulk-box').classList.add('hidden');
+    renderRouteEditor();
+    showToast(`${added}개 회차를 한 번에 추가했어요`);
+  });
+
+  // Meta save
+  document.getElementById('btn-save-meta').addEventListener('click', () => {
+    state.meta = {
+      mulsanDate: document.getElementById('meta-mulsan').value.trim() || DEFAULT_META.mulsanDate,
+      enaDate: document.getElementById('meta-ena').value.trim() || DEFAULT_META.enaDate,
+      notice: document.getElementById('meta-notice').value.trim()
+    };
+    writeJSON(K_META, state.meta);
+    renderHeaderMeta();
+    showToast('공지·반영일을 저장했어요');
+  });
+
+  // Import file & text
+  document.getElementById('import-file').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => applyImportedData(String(reader.result || ''));
+    reader.readAsText(file, 'utf-8');
+    e.target.value = '';
+  });
+  document.getElementById('btn-import-text').addEventListener('click', () => {
+    applyImportedData(document.getElementById('import-text').value);
+  });
+
+  // Reset all
+  document.getElementById('btn-reset-all').addEventListener('click', () => {
+    document.getElementById('reset-confirm').classList.remove('hidden');
+  });
+  document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+    document.getElementById('reset-confirm').classList.add('hidden');
+  });
+  document.getElementById('btn-reset-yes').addEventListener('click', () => {
+    const toRemove = [K_META, K_ORDER, K_DELETED];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(K_ROUTE_PREFIX)) toRemove.push(k);
+    }
+    toRemove.forEach(k => localStorage.removeItem(k));
+    document.getElementById('reset-confirm').classList.add('hidden');
+    loadAllData();
+    state.selectedRouteId = null;
+    renderHeaderMeta();
+    renderEditMode();
+    showToast('기본 노선(2026.12.28 기준)으로 초기화했어요');
+  });
+}
+
+init();
+</script>
+</body>
+</html>
